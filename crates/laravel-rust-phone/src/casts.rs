@@ -228,11 +228,23 @@ mod database {
         }
     }
 
+    impl From<E164PhoneNumber> for Value<'static> {
+        fn from(phone: E164PhoneNumber) -> Self {
+            Value::Text(phone.0.map(|value| Cow::Owned(value.canonical)))
+        }
+    }
+
     impl Decode for RawPhoneNumber {
         const NULLABLE: bool = true;
 
         fn decode(row: &AnyRow, index: usize) -> laravel::Result<Self> {
             Option::<String>::decode(row, index).map(Self::new)
+        }
+    }
+
+    impl From<RawPhoneNumber> for Value<'static> {
+        fn from(phone: RawPhoneNumber) -> Self {
+            Value::Text(phone.0.map(Cow::Owned))
         }
     }
 

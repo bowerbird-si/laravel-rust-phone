@@ -35,7 +35,6 @@ async fn store(Valid(input): Valid<StoreContact>) -> laravel::Result<Json<Value>
         .phone(normalized)
         .raw_phone(RawPhoneNumber::new(Some(input.phone)))
         .phone_country(Some(input.phone_country))
-        .save()
         .await?;
     let reloaded = Contact::find_or_fail(contact.id).await?;
     Ok(Json(serde_json::to_value(reloaded)?))
