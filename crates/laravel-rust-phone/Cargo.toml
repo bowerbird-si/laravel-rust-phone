@@ -14,8 +14,18 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+database = ["laravel-rust/database"]
+
 [dependencies]
+laravel-rust = { version = "0.2", default-features = false }
+serde = "1"
 laravel-rust-phone-core = { version = "0.1.0", path = "../laravel-rust-phone-core" }
+
+[dev-dependencies]
+laravel-rust = { version = "0.2", default-features = false, features = ["database-sqlite"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true

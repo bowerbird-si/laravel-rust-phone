@@ -10,6 +10,11 @@
 
 pub use laravel_rust_phone_core::*;
 
+mod casts;
+pub use casts::{CastCountries, CastError, E164PhoneNumber, RawPhoneNumber};
+mod rule;
+pub use rule::{PHONE_VALIDATION_KEY, PhoneRule};
+
 /// The version of this crate.
 ///
 /// ```

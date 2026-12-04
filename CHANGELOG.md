@@ -11,3 +11,4 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - The package scaffold.
 - Phone parsing, country and type checks, strict and lenient validation, formatting,
   dialing, comparison, and Serde support.
+- Laravel validation rules and typed E.164 and raw columns, with a request-to-storage example.

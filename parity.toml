@@ -29,7 +29,7 @@ count = 166
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-04
 
 # See the shared fixture contract in conformance/README.md.
@@ -335,121 +335,254 @@ tests = [
 [[ability]]
 id = "rule.data"
 upstream = "Phone::setData"
-status = "planned"
+status = "diverged"
+reason = "An array or object in the country field yields a validation error. PHP 6.1.0 throws a TypeError before handling validation failures."
+tests = [
+    "conformance/fixtures/rules.json#rule-implicit-field",
+    "conformance/fixtures/rules.json#rule-implicit-field-null",
+    "conformance/fixtures/rules.json#rule-implicit-field-scalar",
+    "conformance/fixtures/rules.json#rule-malformed-country-array",
+    "conformance/fixtures/rules.json#rule-nested-implicit-field",
+    "conformance/fixtures/rules.json#rule-array-implicit-field",
+]
 
 [[ability]]
 id = "rule.validate"
 upstream = "Phone::validate"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/rules.json#rule-valid-international",
+    "conformance/fixtures/rules.json#rule-national-without-country",
+    "conformance/fixtures/rules.json#rule-invalid-number",
+    "conformance/fixtures/rules.json#rule-numeric-phone",
+    "conformance/fixtures/rules.json#rule-array-phone",
+    "conformance/fixtures/rules.json#rule-nullable",
+    "conformance/fixtures/rules.json#rule-required-if",
+]
 
 [[ability]]
 id = "rule.country"
 upstream = "Phone::country"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/rules.json#rule-explicit-country",
+    "conformance/fixtures/rules.json#rule-explicit-disallows-other-international",
+]
 
 [[ability]]
 id = "rule.country-field"
 upstream = "Phone::countryField"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/rules.json#rule-country-field-overrides-implicit",
+    "conformance/fixtures/rules.json#rule-country-field-first",
+    "conformance/fixtures/rules.json#rule-array-explicit-root-field",
+]
 
 [[ability]]
 id = "rule.type"
 upstream = "Phone::type"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-type-allow-mobile",
+    "conformance/fixtures/rules.json#rule-type-reject-fixed",
+]
 
 [[ability]]
 id = "rule.not-type"
 upstream = "Phone::notType"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-type-block-mobile",
+    "conformance/fixtures/rules.json#rule-type-conflicting",
+]
 
 [[ability]]
 id = "rule.mobile"
 upstream = "Phone::mobile"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-mobile-ambiguous",
+]
 
 [[ability]]
 id = "rule.fixed-line"
 upstream = "Phone::fixed_line"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-fixed-ambiguous",
+]
 
 [[ability]]
 id = "rule.lenient"
 upstream = "Phone::lenient"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-possible-length",
+]
 
 [[ability]]
 id = "rule.international"
 upstream = "Phone::international"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-international-outside-country-list",
+    "conformance/fixtures/rules.json#rule-international-keeps-local-hints",
+]
 
 [[ability]]
 id = "rule.parameters"
 upstream = "Phone::setParameters"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-parameters-country-key-wins",
+    "conformance/fixtures/rules.json#rule-parameters-null-key-wins",
+    "conformance/fixtures/rules.json#rule-parameters-type-wins",
+    "conformance/fixtures/rules.json#rule-parameters-last-field-wins",
+    "conformance/fixtures/rules.json#rule-parameters-country-cannot-set-flag",
+    "conformance/fixtures/rules.json#rule-parameters-lenient-case-insensitive",
+    "conformance/fixtures/rules.json#rule-parameters-case-insensitive-block",
+    "conformance/fixtures/rules.json#rule-parameters-ignores-unknown",
+]
 
 [[ability]]
 id = "rule.default-country"
 upstream = "Phone::setDefaultCountry"
-status = "planned"
+status = "diverged"
+reason = "Defaults belong to the rule and its clones, so independent application contexts can use different regions without global state."
+tests = [
+    "conformance/fixtures/rules.json#rule-default-country-missing",
+    "conformance/fixtures/rules.json#rule-default-country-local",
+    "conformance/fixtures/rules.json#rule-explicit-overrides-default",
+    "conformance/fixtures/rules.json#rule-default-country-combines-with-field",
+]
 
 [[ability]]
 id = "rule.alias"
 upstream = "PhoneServiceProvider registers dependent phone rule"
-status = "planned"
+status = "diverged"
+reason = "The Rust framework accepts typed rules. Use the compatibility parameter builder instead of registering a global phone string alias."
+tests = [
+    "conformance/fixtures/rules.json#rule-alias-with-wildcard",
+    "conformance/fixtures/rules.json#rule-alias-with-region",
+]
 
 [[ability]]
 id = "rule.factory"
 upstream = "PhoneServiceProvider registers Rule::phone"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/rules.json#rule-typed-factory",
+]
 
 [[ability]]
 id = "rule.translation"
 upstream = "validation.phone"
-status = "planned"
+status = "diverged"
+reason = "The rule renders an application-supplied validation.phone template. It uses an English message when the app supplies no template."
+tests = [
+    "conformance/fixtures/rules.json#rule-translated-message",
+]
 
 [[ability]]
 id = "provider.discovery"
 upstream = "Composer provider discovery and PhoneServiceProvider::register"
-status = "planned"
+status = "diverged"
+reason = "Apps attach the rule through the framework’s typed validation entry points, which do not use Composer auto-discovery."
+tests = [
+    "crates/laravel-rust-phone/tests/flow.rs::validates_and_stores_a_submitted_phone_number",
+]
 
 [[ability]]
 id = "cast.country-hints"
 upstream = "PhoneNumberCast::__construct and getPossibleCountries"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/casts.json#cast-hints-field-overrides-literal",
+    "conformance/fixtures/casts.json#cast-hints-prefix-before-implicit",
+]
 
 [[ability]]
 id = "cast.e164.get"
 upstream = "E164PhoneNumberCast::get"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/casts.json#cast-e164-reads-international",
+    "conformance/fixtures/casts.json#cast-e164-reads-spaced-text",
+    "conformance/fixtures/casts.json#cast-e164-reads-parseable-invalid",
+    "conformance/fixtures/casts.json#cast-e164-rejects-unknown-region",
+    "conformance/fixtures/casts.json#cast-e164-rejects-local-text",
+    "conformance/fixtures/casts.json#cast-e164-reads-null",
+    "conformance/fixtures/casts.json#cast-e164-reads-empty",
+    "conformance/fixtures/casts.json#cast-e164-reads-zero",
+]
 
 [[ability]]
 id = "cast.e164.set"
 upstream = "E164PhoneNumberCast::set"
-status = "planned"
+status = "diverged"
+reason = "Typed model writes normalize the value using explicit region hints before setting attributes. PHP reads sibling fields during assignment."
 core = true
+tests = [
+    "conformance/fixtures/casts.json#cast-e164-writes-implicit-country",
+    "conformance/fixtures/casts.json#cast-e164-writes-explicit-country",
+    "conformance/fixtures/casts.json#cast-e164-writes-phone-object",
+    "conformance/fixtures/casts.json#cast-e164-writes-international",
+    "conformance/fixtures/casts.json#cast-e164-writes-unknown-region",
+    "conformance/fixtures/casts.json#cast-e164-rejects-missing-country",
+    "conformance/fixtures/casts.json#cast-e164-writes-null",
+    "conformance/fixtures/casts.json#cast-e164-writes-zero",
+]
 
 [[ability]]
 id = "cast.e164.serialize"
 upstream = "E164PhoneNumberCast::serialize"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/casts.json#cast-e164-serializes-canonical",
+    "conformance/fixtures/casts.json#cast-e164-serializes-null",
+]
 
 [[ability]]
 id = "cast.raw.get"
 upstream = "RawPhoneNumberCast::get"
-status = "planned"
+status = "diverged"
+reason = "Decoding SQL yields the raw column value. Resolve the phone with the selected sibling data when the application needs a PhoneNumber."
 core = true
+tests = [
+    "conformance/fixtures/casts.json#cast-raw-reads-implicit-country",
+    "conformance/fixtures/casts.json#cast-raw-reads-explicit-country",
+    "conformance/fixtures/casts.json#cast-raw-reads-international-without-country",
+    "conformance/fixtures/casts.json#cast-raw-rejects-missing-country",
+    "conformance/fixtures/casts.json#cast-raw-reads-null",
+    "conformance/fixtures/casts.json#cast-raw-reads-empty",
+    "conformance/fixtures/casts.json#cast-raw-reads-zero",
+]
 
 [[ability]]
 id = "cast.raw.set"
 upstream = "RawPhoneNumberCast::set"
-status = "planned"
+status = "diverged"
+reason = "A missing value binds SQL NULL. PHP converts a missing value to empty text in the raw cast setter."
 core = true
+tests = [
+    "conformance/fixtures/casts.json#cast-raw-writes-original-text",
+    "conformance/fixtures/casts.json#cast-raw-writes-phone-object",
+    "conformance/fixtures/casts.json#cast-raw-writes-null",
+    "conformance/fixtures/casts.json#cast-raw-writes-zero",
+]
 
 [[ability]]
 id = "cast.raw.serialize"
 upstream = "RawPhoneNumberCast::serialize"
-status = "planned"
+status = "diverged"
+reason = "Serializing raw storage preserves its text without requiring region resolution. PHP resolves the cast value before model serialization."
+tests = [
+    "conformance/fixtures/casts.json#cast-raw-serializes-original",
+    "conformance/fixtures/casts.json#cast-raw-serializes-null",
+    "crates/laravel-rust-phone/tests/laravel_parity.rs::raw_serialization_preserves_text_with_no_region",
+]
