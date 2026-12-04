@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.1.7"
-commit = "afb750d77d6df54b64517f344c24f9fb1448b5f4"
+version = "0.2.0"
+commit = "2c46fa4223b5a55d5695d8b41f61aa0ada41ef6c"
 
 [package]
 name = "laravel-rust-phone"
