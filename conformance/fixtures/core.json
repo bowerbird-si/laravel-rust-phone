@@ -1234,6 +1234,16 @@
             "expected": {
                 "value": false
             }
+        },
+        {
+            "id": "parsed-internal-spacing-exceeds-character-limit",
+            "ability": "number.libphone-object",
+            "input": {
+                "number": "+3247                                                                                                                                                                                                                                                 0123456"
+            },
+            "expected": {
+                "error": "parse"
+            }
         }
     ]
 }

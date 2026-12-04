@@ -381,12 +381,17 @@
             "ability": "rule.country-field",
             "input": {
                 "data": {
-                    "phone": "0612345678",
-                    "phone_country": "FR"
+                    "phone": "0470123456",
+                    "phone_country": "BE",
+                    "billing_country": "FR"
                 },
                 "options": {
+                    "country_field": "billing_country",
                     "countries": [
-                        "NL"
+                        "BE"
+                    ],
+                    "allow_types": [
+                        "fixed_line"
                     ]
                 }
             },
@@ -830,6 +835,111 @@
             },
             "expected": {
                 "value": "Ongeldig telefoonnummer voor phone."
+            }
+        },
+        {
+            "id": "rule-numeric-phone-decimal",
+            "ability": "rule.validate",
+            "input": {
+                "data": {
+                    "phone": 6502530000
+                },
+                "options": {
+                    "countries": [
+                        "US"
+                    ]
+                }
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "rule-mobile-rejects-fixed",
+            "ability": "rule.mobile",
+            "input": {
+                "data": {
+                    "phone": "+3225551234"
+                },
+                "options": {
+                    "mobile": true
+                }
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "rule-fixed-rejects-mobile",
+            "ability": "rule.fixed-line",
+            "input": {
+                "data": {
+                    "phone": "+32470123456"
+                },
+                "options": {
+                    "fixed_line": true
+                }
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "rule-cross-depth-wildcard",
+            "ability": "rule.alias",
+            "input": {
+                "field": "data.members.*.phone",
+                "parameters": [
+                    "countries.*"
+                ],
+                "data": {
+                    "data": {
+                        "members": [
+                            {
+                                "phone": "0470123456"
+                            },
+                            {
+                                "phone": "0612345678"
+                            }
+                        ]
+                    },
+                    "countries": [
+                        "BE",
+                        "NL"
+                    ]
+                }
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "rule-cross-depth-wildcard-invalid-member",
+            "ability": "rule.alias",
+            "input": {
+                "field": "data.members.*.phone",
+                "parameters": [
+                    "countries.*"
+                ],
+                "data": {
+                    "data": {
+                        "members": [
+                            {
+                                "phone": "0470123456"
+                            },
+                            {
+                                "phone": "invalid"
+                            }
+                        ]
+                    },
+                    "countries": [
+                        "BE",
+                        "NL"
+                    ]
+                }
+            },
+            "expected": {
+                "value": false
             }
         }
     ]

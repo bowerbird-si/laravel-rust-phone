@@ -29,7 +29,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 --------------------------------------------------------------------------------
-rlibphonenumber 2.2.17 provides the number parsing and formatting engine.
-https://github.com/vloldik/rlibphonenumber/tree/v2.2.17
+phonenumbers-rs 0.1.2 provides the number parsing and formatting engine.
+https://github.com/MasonLyons/phonenumbers-rs
 Apache License 2.0. Its embedded numbering-plan metadata follows Google libphonenumber 9.0.44.
 https://github.com/google/libphonenumber/tree/v9.0.44

@@ -1,6 +1,14 @@
 use std::fmt;
 
-use rlibphonenumber::{PHONE_NUMBER_UTIL, PhoneNumber as BackendNumber, enums::Region};
+use phonenumbers_rs::{
+    PhoneNumber as BackendNumber,
+    format::{format_number, format_number_for_mobile_dialing, format_out_of_country_calling_number},
+    parse,
+    validation::{
+        country_code_for_region, is_possible_number, is_valid_number_for_region, national_significant_number,
+        number_type, region_code_for_number,
+    },
+};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::{Error, PhoneNumberFormat, PhoneNumberType};
@@ -9,26 +17,38 @@ use crate::{Error, PhoneNumberFormat, PhoneNumberType};
 ///
 /// Constructing a value preserves the input. Check [Self::is_valid] when
 /// accepting a number from a user. Formatting only requires a parseable value.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct PhoneNumber {
     raw: String,
-    countries: Vec<Region>,
+    countries: Vec<String>,
     lenient: bool,
 }
 
 /// A parsed number corresponding to PHP's `PhoneNumber::toLibPhoneObject()`.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct ParsedNumber(BackendNumber);
+
+impl fmt::Debug for PhoneNumber {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.debug_struct("PhoneNumber").finish_non_exhaustive()
+    }
+}
+
+impl fmt::Debug for ParsedNumber {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.debug_struct("ParsedNumber").finish_non_exhaustive()
+    }
+}
 
 impl ParsedNumber {
     /// Return the numeric calling code, for example `32` for Belgium.
-    pub fn calling_code(&self) -> i32 {
-        self.0.country_code
+    pub fn calling_code(&self) -> u32 {
+        self.0.country_code.unwrap_or_default()
     }
 
     /// Return the national significant digits, preserving leading zeros.
     pub fn national_number(&self) -> String {
-        self.0.get_national_significant_number()
+        national_significant_number(&self.0)
     }
 
     /// Return the extension when one was present.
@@ -55,14 +75,12 @@ pub fn is_valid_country(country: &str) -> bool {
     geographic_region(country).is_some()
 }
 
-fn geographic_region(country: &str) -> Option<Region> {
-    let candidate = country.to_ascii_uppercase().parse().ok()?;
-    PHONE_NUMBER_UTIL
-        .get_country_code_for_region(candidate)
-        .map(|_| candidate)
+fn geographic_region(country: &str) -> Option<String> {
+    let candidate = country.to_ascii_uppercase();
+    (candidate.len() == 2 && country_code_for_region(&candidate) != 0).then_some(candidate)
 }
 
-fn regions(countries: impl IntoIterator<Item = impl AsRef<str>>) -> Vec<Region> {
+fn regions(countries: impl IntoIterator<Item = impl AsRef<str>>) -> Vec<String> {
     let mut hints = Vec::new();
     for region in countries
         .into_iter()
@@ -103,21 +121,21 @@ impl PhoneNumber {
         self
     }
 
-    fn resolve_country(&self, hints: &[Region]) -> Option<Region> {
+    fn resolve_country<'a>(&self, hints: &'a [String]) -> Option<&'a str> {
         if let Ok(number) = self.parse_with_region(None) {
-            return number.get_region_code();
+            return region_code_for_number(&number);
         }
 
-        for &hint in hints {
+        for hint in hints {
             let Ok(number) = self.parse_with_region(Some(hint)) else {
                 continue;
             };
             if self.lenient {
-                if PHONE_NUMBER_UTIL.is_possible_number(&number) {
+                if is_possible_number(&number) {
                     return Some(hint);
                 }
-            } else if number.is_valid_for_region(hint) {
-                return number.get_region_code();
+            } else if is_valid_number_for_region(&number, Some(hint)) {
+                return region_code_for_number(&number);
             }
         }
         None
@@ -128,8 +146,7 @@ impl PhoneNumber {
     /// Non-geographic numbers can return `"001"`. An international number
     /// with an unresolved region can return `None` and still format.
     pub fn country(&self) -> Option<String> {
-        self.resolve_country(&self.countries)
-            .map(|region| region.as_region_str().to_string())
+        self.resolve_country(&self.countries).map(str::to_owned)
     }
 
     /// Re-evaluate the original input with these candidate regions.
@@ -141,19 +158,18 @@ impl PhoneNumber {
         let Some(region) = self.resolve_country(&hints) else {
             return false;
         };
-        let code = region.as_region_str();
         countries
             .iter()
-            .any(|country| country.as_ref().eq_ignore_ascii_case(&code))
+            .any(|country| country.as_ref().eq_ignore_ascii_case(region))
     }
 
-    fn parse_with_region(&self, region: Option<Region>) -> Result<BackendNumber, Error> {
+    fn parse_with_region(&self, region: Option<&str>) -> Result<BackendNumber, Error> {
         // PHP trims its ASCII trim characters before counting Unicode characters.
         let input = self.raw.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']);
         if input.chars().nth(250).is_some() {
             return Err(Error::Parse);
         }
-        BackendNumber::parse(input, region).map_err(|_| Error::Parse)
+        parse(input, region, false).map_err(|_| Error::Parse)
     }
 
     /// Parse the raw input, equivalent to PHP's `toLibPhoneObject()`.
@@ -169,16 +185,16 @@ impl PhoneNumber {
             return false;
         };
         if self.lenient {
-            PHONE_NUMBER_UTIL.is_possible_number(&number)
+            is_possible_number(&number)
         } else {
-            region.is_some_and(|region| number.is_valid_for_region(region))
+            region.is_some() && is_valid_number_for_region(&number, region)
         }
     }
 
     /// Classify the parsed number, as in PHP's `getType()`.
     pub fn number_type(&self) -> Result<PhoneNumberType, Error> {
         self.parse()
-            .map(|number| PhoneNumberType::from_backend(number.0.get_type()))
+            .map(|number| PhoneNumberType::from_backend(number_type(&number.0)))
     }
 
     /// Check for any of the requested types, as in PHP's `isOfType()`.
@@ -195,7 +211,7 @@ impl PhoneNumber {
 
     /// Format the parsed number, as in PHP's `format()`.
     pub fn format(&self, format: PhoneNumberFormat) -> Result<String, Error> {
-        Ok(self.parse()?.0.format_as(format.backend()).into_owned())
+        Ok(format_number(&self.parse()?.0, format.backend()))
     }
 
     /// Format for international display, as in PHP's `formatInternational()`.
@@ -221,11 +237,7 @@ impl PhoneNumber {
     /// Format for a dialing origin, as in PHP's `formatForCountry()`.
     pub fn format_for_country(&self, origin: &str) -> Result<String, Error> {
         let region = geographic_region(origin).ok_or(Error::UnknownCountry)?;
-        Ok(self
-            .parse()?
-            .0
-            .format_out_of_country_calling_number(region)
-            .into_owned())
+        Ok(format_out_of_country_calling_number(&self.parse()?.0, &region))
     }
 
     /// Format a number for mobile dialing, as in PHP's `formatForMobileDialingInCountry()`.
@@ -238,11 +250,11 @@ impl PhoneNumber {
         with_formatting: bool,
     ) -> Result<String, Error> {
         let region = geographic_region(origin).ok_or(Error::UnknownCountry)?;
-        Ok(self
-            .parse()?
-            .0
-            .format_for_mobile_dialing(region, with_formatting)
-            .map_or_else(String::new, std::borrow::Cow::into_owned))
+        Ok(format_number_for_mobile_dialing(
+            &self.parse()?.0,
+            &region,
+            with_formatting,
+        ))
     }
 
     /// Compare formatted E.164 values, as in PHP's `equals()`.

@@ -243,13 +243,24 @@ fn expand_wildcards<'a>(path: &'a str, field: &str) -> Cow<'a, str> {
     }
 
     let concrete: Vec<_> = field.split('.').collect();
+    let mut indices = concrete
+        .iter()
+        .copied()
+        .filter(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()));
+    let mut same_prefix = true;
     let path = path
         .split('.')
         .enumerate()
         .map(|(index, segment)| {
             if segment == "*" {
-                concrete.get(index).copied().unwrap_or(segment)
+                let fallback = indices.next();
+                if same_prefix {
+                    concrete.get(index).copied().unwrap_or(segment)
+                } else {
+                    fallback.unwrap_or(segment)
+                }
             } else {
+                same_prefix &= concrete.get(index).is_some_and(|part| *part == segment);
                 segment
             }
         })
@@ -261,7 +272,14 @@ fn expand_wildcards<'a>(path: &'a str, field: &str) -> Cow<'a, str> {
 fn scalar_text(value: &InputValue) -> Option<Cow<'_, str>> {
     match value {
         InputValue::String(text) => Some(Cow::Borrowed(text)),
-        InputValue::Number(number) => Some(Cow::Owned(number.to_string())),
+        InputValue::Number(number) => {
+            let text = if number.as_u64().is_some() || number.as_i64().is_some() {
+                number.to_string()
+            } else {
+                number.as_f64()?.to_string()
+            };
+            Some(Cow::Owned(text))
+        }
         InputValue::Bool(value) => Some(Cow::Borrowed(if *value { "1" } else { "" })),
         _ => None,
     }

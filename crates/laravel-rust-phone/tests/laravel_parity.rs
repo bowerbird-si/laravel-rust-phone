@@ -56,9 +56,12 @@ fn phone_rule(input: &Value) -> PhoneRule {
 async fn validate(input: &Value) -> Result<(), ValidationError> {
     let attribute = input["field"].as_str().unwrap_or("phone");
     let data = input["data"].as_object().unwrap();
-    let attributes: Vec<_> = if attribute.contains('*') {
-        (0..data["members"].as_array().unwrap().len())
-            .map(|index| attribute.replace('*', &index.to_string()))
+    let attributes: Vec<_> = if let Some((prefix, suffix)) = attribute.split_once(".*.") {
+        let collection = prefix
+            .split('.')
+            .fold(&input["data"], |value, segment| &value[segment]);
+        (0..collection.as_array().unwrap().len())
+            .map(|index| format!("{prefix}.{index}.{suffix}"))
             .collect()
     } else {
         vec![attribute.to_owned()]
@@ -193,4 +196,37 @@ fn raw_serialization_preserves_text_with_no_region() {
         raw.number(std::iter::empty::<&str>()),
         Err(CastError::MissingCountry)
     ));
+}
+
+#[derive(serde::Deserialize, laravel::validation::Validate)]
+#[validate(anyone)]
+struct Member {
+    #[validate(required, PhoneRule::new().parameters(["countries.*"]))]
+    #[serde(rename = "phone")]
+    _phone: String,
+}
+
+#[tokio::test]
+async fn collection_rules_reject_an_invalid_member() {
+    let rules = Rules::new().each::<Member>("members");
+    let valid = json!({
+        "members": [{"phone": "0470123456"}, {"phone": "0612345678"}],
+        "countries": ["BE", "NL"]
+    });
+    rules.validate(valid.as_object().unwrap()).await.unwrap();
+
+    let mut invalid = valid;
+    invalid["members"][1]["phone"] = json!("invalid");
+    let Err(ValidationError::Invalid(errors)) = rules.validate(invalid.as_object().unwrap()).await else {
+        panic!("expected Laravel to reject the second member");
+    };
+    assert!(errors.errors().contains_key("members.1.phone"));
+}
+
+#[test]
+fn column_debug_redacts_phone_data() {
+    let canonical = E164PhoneNumber::from_stored(Some("+16502530000")).unwrap();
+    let raw = RawPhoneNumber::new(Some("6502530000".to_owned()));
+
+    assert!(!format!("{canonical:?} {raw:?}").contains("6502530000"));
 }

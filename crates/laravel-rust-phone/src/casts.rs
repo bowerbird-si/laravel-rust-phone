@@ -80,13 +80,22 @@ impl CastCountries {
 ///
 /// Construct from submitted text with hints, or read an existing SQL text
 /// value with [Self::from_stored]. Missing values bind as SQL NULL.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Default)]
 pub struct E164PhoneNumber(Option<E164Value>);
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 struct E164Value {
     number: PhoneNumber,
     canonical: String,
+}
+
+impl fmt::Debug for E164PhoneNumber {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("E164PhoneNumber")
+            .field("present", &self.0.is_some())
+            .finish()
+    }
 }
 
 impl E164PhoneNumber {
@@ -152,8 +161,17 @@ impl<'de> Deserialize<'de> for E164PhoneNumber {
 ///
 /// Storage keeps the submitted spelling. Resolve national text with the
 /// model's country attributes at read time.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Default)]
 pub struct RawPhoneNumber(Option<String>);
+
+impl fmt::Debug for RawPhoneNumber {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("RawPhoneNumber")
+            .field("present", &self.0.is_some())
+            .finish()
+    }
+}
 
 impl RawPhoneNumber {
     /// Store the exact submitted text, with `None` representing SQL NULL.

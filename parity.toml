@@ -25,7 +25,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 170
+count = 177
 source = "self"
 
 [parity]
@@ -268,6 +268,7 @@ upstream = "PhoneNumber::toLibPhoneObject"
 status = "diverged"
 reason = "The Rust parser also normalizes Unicode decimal digits such as Devanagari, which PHP 6.1.0 rejects."
 tests = [
+    "conformance/fixtures/core.json#parsed-internal-spacing-exceeds-character-limit",
     "conformance/fixtures/core.json#parsed-devanagari-digits",
     "conformance/fixtures/core.json#parsed-ideographic-padding",
     "conformance/fixtures/core.json#parsed-exceeds-character-limit",
@@ -357,6 +358,7 @@ upstream = "Phone::validate"
 status = "covered"
 core = true
 tests = [
+    "conformance/fixtures/rules.json#rule-numeric-phone-decimal",
     "conformance/fixtures/rules.json#rule-valid-international",
     "conformance/fixtures/rules.json#rule-national-without-country",
     "conformance/fixtures/rules.json#rule-invalid-number",
@@ -410,6 +412,7 @@ id = "rule.mobile"
 upstream = "Phone::mobile"
 status = "covered"
 tests = [
+    "conformance/fixtures/rules.json#rule-mobile-rejects-fixed",
     "conformance/fixtures/rules.json#rule-mobile-ambiguous",
 ]
 
@@ -418,6 +421,7 @@ id = "rule.fixed-line"
 upstream = "Phone::fixed_line"
 status = "covered"
 tests = [
+    "conformance/fixtures/rules.json#rule-fixed-rejects-mobile",
     "conformance/fixtures/rules.json#rule-fixed-ambiguous",
 ]
 
@@ -471,6 +475,9 @@ upstream = "PhoneServiceProvider registers dependent phone rule"
 status = "diverged"
 reason = "The Rust framework accepts typed rules. Use the compatibility parameter builder instead of registering a global phone string alias."
 tests = [
+    "conformance/fixtures/rules.json#rule-cross-depth-wildcard",
+    "conformance/fixtures/rules.json#rule-cross-depth-wildcard-invalid-member",
+    "crates/laravel-rust-phone/tests/laravel_parity.rs::collection_rules_reject_an_invalid_member",
     "conformance/fixtures/rules.json#rule-alias-with-wildcard",
     "conformance/fixtures/rules.json#rule-alias-with-region",
 ]
@@ -575,6 +582,7 @@ status = "diverged"
 reason = "A missing value binds SQL NULL. PHP converts a missing value to empty text in the raw cast setter."
 core = true
 tests = [
+    "conformance/fixtures/casts.json#cast-raw-writes-surrounding-whitespace",
     "conformance/fixtures/casts.json#cast-raw-writes-original-text",
     "conformance/fixtures/casts.json#cast-raw-writes-phone-object",
     "conformance/fixtures/casts.json#cast-raw-writes-null",

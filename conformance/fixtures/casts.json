@@ -546,6 +546,16 @@
             "expected": {
                 "value": null
             }
+        },
+        {
+            "id": "cast-raw-writes-surrounding-whitespace",
+            "ability": "cast.raw.set",
+            "input": {
+                "value": "  0470 12 34 56  "
+            },
+            "expected": {
+                "value": "  0470 12 34 56  "
+            }
         }
     ]
 }

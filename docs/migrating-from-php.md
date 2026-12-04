@@ -44,7 +44,10 @@ including when PHP's `JSON_NUMERIC_CHECK` option would emit a number.
 | The `validation.phone` language entry | `message(template)`, supplied by your application's catalog |
 
 Attach the rule where the field is declared. This replaces Laravel PHP's
-provider registration and string-rule alias. An array or object in a country
+provider registration and string-rule alias. Register rules for collection
+members with a nested `Validate` type or `Rules::each`. PHP's wildcard field
+declarations do not turn into Laravel Rust field declarations by copying the
+string verbatim. An array or object in a country
 field fails validation normally. [Laravel Phone issue #284](https://github.com/Propaganistas/Laravel-Phone/issues/284)
 
 ## Model columns

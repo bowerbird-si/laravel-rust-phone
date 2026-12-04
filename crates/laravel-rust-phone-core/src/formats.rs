@@ -58,13 +58,13 @@ impl FromStr for PhoneNumberFormat {
 }
 
 impl PhoneNumberFormat {
-    pub(crate) fn backend(self) -> rlibphonenumber::PhoneNumberFormat {
-        use rlibphonenumber::PhoneNumberFormat as Backend;
+    pub(crate) fn backend(self) -> phonenumbers_rs::format::PhoneNumberFormat {
+        use phonenumbers_rs::format::PhoneNumberFormat as Backend;
         match self {
             PhoneNumberFormat::E164 => Backend::E164,
             PhoneNumberFormat::International => Backend::International,
             PhoneNumberFormat::National => Backend::National,
-            PhoneNumberFormat::Rfc3966 => Backend::RFC3966,
+            PhoneNumberFormat::Rfc3966 => Backend::Rfc3966,
         }
     }
 }
@@ -161,8 +161,8 @@ impl FromStr for PhoneNumberType {
 }
 
 impl PhoneNumberType {
-    pub(crate) fn from_backend(value: rlibphonenumber::PhoneNumberType) -> Self {
-        use rlibphonenumber::PhoneNumberType as Backend;
+    pub(crate) fn from_backend(value: phonenumbers_rs::region_meta::PhoneNumberType) -> Self {
+        use phonenumbers_rs::region_meta::PhoneNumberType as Backend;
         match value {
             Backend::FixedLine => Self::FixedLine,
             Backend::Mobile => Self::Mobile,
@@ -170,12 +170,12 @@ impl PhoneNumberType {
             Backend::TollFree => Self::TollFree,
             Backend::PremiumRate => Self::PremiumRate,
             Backend::SharedCost => Self::SharedCost,
-            Backend::VoIP => Self::Voip,
+            Backend::Voip => Self::Voip,
             Backend::PersonalNumber => Self::PersonalNumber,
             Backend::Pager => Self::Pager,
-            Backend::UAN => Self::Uan,
-            Backend::VoiceMail => Self::Voicemail,
-            Backend::Unknown => Self::Unknown,
+            Backend::Uan => Self::Uan,
+            Backend::Voicemail => Self::Voicemail,
+            Backend::Unknown | Backend::NoMatch => Self::Unknown,
         }
     }
 }

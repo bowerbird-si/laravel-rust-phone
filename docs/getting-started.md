@@ -80,6 +80,12 @@ Fields named by those tokens are looked up in the submitted request. Type and
 mode keywords take precedence over field names, and a field name takes
 precedence over a country code.
 
+For a collection of contacts, apply the rule to each member with a nested
+`Validate` type or `Rules::each::<ContactInput>("members")`. When migrating PHP
+wildcard configuration, the parameter builder can resolve matching paths and
+can reuse numeric list indexes across different paths. Use a typed nested rule
+for associative keys when the parameter path has a different structure.
+
 ## Store the submitted number
 
 ```rust
