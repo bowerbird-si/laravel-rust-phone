@@ -104,12 +104,12 @@ impl PhoneNumber {
     }
 
     fn resolve_country(&self, hints: &[Region]) -> Option<Region> {
-        if let Ok(number) = BackendNumber::parse(&self.raw, None) {
+        if let Ok(number) = self.parse_with_region(None) {
             return number.get_region_code();
         }
 
         for &hint in hints {
-            let Ok(number) = BackendNumber::parse(&self.raw, Some(hint)) else {
+            let Ok(number) = self.parse_with_region(Some(hint)) else {
                 continue;
             };
             if self.lenient {
@@ -148,7 +148,12 @@ impl PhoneNumber {
     }
 
     fn parse_with_region(&self, region: Option<Region>) -> Result<BackendNumber, Error> {
-        BackendNumber::parse(&self.raw, region).map_err(|_| Error::Parse)
+        // PHP trims its ASCII trim characters before counting Unicode characters.
+        let input = self.raw.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']);
+        if input.chars().nth(250).is_some() {
+            return Err(Error::Parse);
+        }
+        BackendNumber::parse(input, region).map_err(|_| Error::Parse)
     }
 
     /// Parse the raw input, equivalent to PHP's `toLibPhoneObject()`.

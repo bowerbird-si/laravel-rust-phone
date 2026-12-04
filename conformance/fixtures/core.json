@@ -1186,6 +1186,54 @@
             "expected": {
                 "value": "+32470123456"
             }
+        },
+        {
+            "id": "parsed-devanagari-digits",
+            "ability": "number.libphone-object",
+            "input": {
+                "number": "+३२४७०१२३४५६"
+            },
+            "expected": {
+                "error": "parse"
+            }
+        },
+        {
+            "id": "parsed-ideographic-padding",
+            "ability": "number.libphone-object",
+            "input": {
+                "number": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　+32470123456　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+            },
+            "expected": {
+                "value": {
+                    "calling_code": 32,
+                    "national": "470123456",
+                    "extension": null
+                }
+            }
+        },
+        {
+            "id": "parsed-exceeds-character-limit",
+            "ability": "number.libphone-object",
+            "input": {
+                "number": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　+32470123456"
+            },
+            "expected": {
+                "error": "parse"
+            }
+        },
+        {
+            "id": "not-equals-equivalent-number",
+            "ability": "number.not-equals",
+            "input": {
+                "number": "+32470123456",
+                "other": "0470 12 34 56",
+                "other_countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": false
+            }
         }
     ]
 }

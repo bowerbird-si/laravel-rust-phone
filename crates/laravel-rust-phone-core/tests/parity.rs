@@ -126,6 +126,9 @@ fn shared_core_fixtures() {
             // Rust serialization always emits a canonical string.
             "json-numeric-option" => json!({"value": "\"+16502530000\""}),
             "serialize-canonical-payload" => json!({"value": "+32470123456"}),
+            "parsed-devanagari-digits" => json!({
+                "value": {"calling_code": 32, "national": "470123456", "extension": null},
+            }),
             _ => case["expected"].clone(),
         };
         let actual = match run(ability, input) {

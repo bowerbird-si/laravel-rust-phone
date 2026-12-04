@@ -25,7 +25,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 166
+count = 170
 source = "self"
 
 [parity]
@@ -248,6 +248,7 @@ id = "number.not-equals"
 upstream = "PhoneNumber::notEquals"
 status = "covered"
 tests = [
+    "conformance/fixtures/core.json#not-equals-equivalent-number",
     "conformance/fixtures/core.json#not-equals-unparseable",
     "conformance/fixtures/core.json#not-equals-different-number",
 ]
@@ -264,8 +265,12 @@ tests = [
 [[ability]]
 id = "number.libphone-object"
 upstream = "PhoneNumber::toLibPhoneObject"
-status = "covered"
+status = "diverged"
+reason = "The Rust parser also normalizes Unicode decimal digits such as Devanagari, which PHP 6.1.0 rejects."
 tests = [
+    "conformance/fixtures/core.json#parsed-devanagari-digits",
+    "conformance/fixtures/core.json#parsed-ideographic-padding",
+    "conformance/fixtures/core.json#parsed-exceeds-character-limit",
     "conformance/fixtures/core.json#parsed-leading-zero-extension",
 ]
 

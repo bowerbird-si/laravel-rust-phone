@@ -25,3 +25,7 @@ Pass region hints explicitly when constructing an E.164 column or resolving
 a raw value. A missing raw value stores SQL NULL. Historical empty strings
 and `"0"` still read as missing. Raw serialization preserves the submitted
 text even when country resolution would fail.
+
+The Rust parser normalizes Unicode decimal digits such as Devanagari, which
+the pinned PHP parser rejects. Both parsers limit input to 250 characters after
+trimming ASCII whitespace.
