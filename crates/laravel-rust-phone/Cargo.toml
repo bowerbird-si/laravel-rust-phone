@@ -15,6 +15,7 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust-phone-core = { version = "0.1.0", path = "../laravel-rust-phone-core" }
 
 [lints]
 workspace = true

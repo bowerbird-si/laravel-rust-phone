@@ -36,150 +36,301 @@ verified = 2026-12-04
 [[ability]]
 id = "number.construct"
 upstream = "PhoneNumber::__construct"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#construct-international",
+    "conformance/fixtures/core.json#construct-country-string",
+    "conformance/fixtures/core.json#construct-country-list",
+    "conformance/fixtures/core.json#construct-country-null",
+]
 
 [[ability]]
 id = "number.country"
 upstream = "PhoneNumber::getCountry"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#country-international-overrides-hint",
+    "conformance/fixtures/core.json#country-first-possible-ca",
+    "conformance/fixtures/core.json#country-first-possible-us",
+    "conformance/fixtures/core.json#country-ignores-unknown-and-duplicates",
+    "conformance/fixtures/core.json#country-nongeographic",
+    "conformance/fixtures/core.json#country-unknown-nanpa",
+    "conformance/fixtures/core.json#country-shared-calling-code-canada",
+    "conformance/fixtures/core.json#country-shared-calling-code-vatican",
+    "conformance/fixtures/core.json#country-missing-hints",
+]
 
 [[ability]]
 id = "number.is-of-country"
 upstream = "PhoneNumber::isOfCountry"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#country-membership-reparses",
+    "conformance/fixtures/core.json#country-membership-reparses-lenient",
+    "conformance/fixtures/core.json#country-membership-international",
+    "conformance/fixtures/core.json#country-membership-nongeographic",
+]
 
 [[ability]]
 id = "number.valid-country"
 upstream = "PhoneNumber::isValidCountry"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#country-supported-be",
+    "conformance/fixtures/core.json#country-supported-be-lowercase",
+    "conformance/fixtures/core.json#country-supported-xk",
+    "conformance/fixtures/core.json#country-supported-aq",
+    "conformance/fixtures/core.json#country-supported-001",
+    "conformance/fixtures/core.json#country-supported-zz",
+]
 
 [[ability]]
 id = "number.type"
 upstream = "PhoneNumber::getType"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#type-belgian-mobile",
+    "conformance/fixtures/core.json#type-belgian-fixed",
+    "conformance/fixtures/core.json#type-nanpa-ambiguous",
+    "conformance/fixtures/core.json#type-unknown-parseable",
+    "conformance/fixtures/core.json#type-parse-error",
+]
 
 [[ability]]
 id = "number.is-of-type"
 upstream = "PhoneNumber::isOfType"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#type-ambiguous-matches-mobile",
+    "conformance/fixtures/core.json#type-ambiguous-matches-fixed",
+    "conformance/fixtures/core.json#type-ambiguous-does-not-widen",
+]
 
 [[ability]]
 id = "number.normalize-type"
 upstream = "PhoneNumber::normalizeType"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#type-normalize-voip",
+    "conformance/fixtures/core.json#type-normalize-emergency",
+    "conformance/fixtures/core.json#type-normalize-short-code",
+    "conformance/fixtures/core.json#type-normalize-standard-rate",
+    "conformance/fixtures/core.json#type-normalize-invalid",
+]
 
 [[ability]]
 id = "number.format"
 upstream = "PhoneNumber::format"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#format-case-insensitive",
+    "conformance/fixtures/core.json#format-invalid-name",
+]
 
 [[ability]]
 id = "number.format-international"
 upstream = "PhoneNumber::formatInternational"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#format-international-extension",
+]
 
 [[ability]]
 id = "number.format-national"
 upstream = "PhoneNumber::formatNational"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#format-national-extension",
+]
 
 [[ability]]
 id = "number.format-e164"
 upstream = "PhoneNumber::formatE164"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#format-e164-extension",
+    "conformance/fixtures/core.json#format-italian-leading-zero",
+    "conformance/fixtures/core.json#format-russian-toll-free",
+    "conformance/fixtures/core.json#format-lithuanian-toll-free",
+    "conformance/fixtures/core.json#format-belarusian-toll-free",
+    "conformance/fixtures/core.json#format-arabic-digits",
+    "conformance/fixtures/core.json#format-vanity-number",
+    "conformance/fixtures/core.json#format-parseable-not-strictly-valid",
+    "conformance/fixtures/core.json#format-missing-country",
+    "conformance/fixtures/core.json#format-local-wrong-country",
+]
 
 [[ability]]
 id = "number.format-rfc3966"
 upstream = "PhoneNumber::formatRFC3966"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#format-rfc3966-extension",
+]
 
 [[ability]]
 id = "number.normalize-format"
 upstream = "PhoneNumber::normalizeFormat"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#format-rfc3966-name",
+    "conformance/fixtures/core.json#format-unknown-name",
+]
 
 [[ability]]
 id = "number.format-from-country"
 upstream = "PhoneNumber::formatForCountry"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#dial-from-belgium",
+    "conformance/fixtures/core.json#dial-from-lowercase-country",
+    "conformance/fixtures/core.json#dial-nanpa-shared-code",
+    "conformance/fixtures/core.json#dial-multiple-idd-prefixes",
+    "conformance/fixtures/core.json#dial-from-invalid-country",
+]
 
 [[ability]]
 id = "number.format-mobile-dialing"
 upstream = "PhoneNumber::formatForMobileDialingInCountry"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#dial-mobile-plain-default",
+    "conformance/fixtures/core.json#dial-mobile-formatted",
+    "conformance/fixtures/core.json#dial-mobile-carrier-required",
+    "conformance/fixtures/core.json#dial-mobile-domestic-mx",
+    "conformance/fixtures/core.json#dial-mobile-domestic-cl",
+    "conformance/fixtures/core.json#dial-mobile-domestic-uz",
+    "conformance/fixtures/core.json#dial-mobile-invalid-origin",
+]
 
 [[ability]]
 id = "number.valid"
 upstream = "PhoneNumber::isValid"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#valid-overrides-hint",
+    "conformance/fixtures/core.json#valid-nongeographic",
+    "conformance/fixtures/core.json#valid-invalid-empty",
+    "conformance/fixtures/core.json#valid-parseable-invalid",
+    "conformance/fixtures/core.json#valid-possible-no-region",
+    "conformance/fixtures/core.json#valid-possible-local-only",
+    "conformance/fixtures/core.json#valid-false-in-strict-mode",
+]
 
 [[ability]]
 id = "number.lenient"
 upstream = "PhoneNumber::lenient"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#lenient-on",
+    "conformance/fixtures/core.json#lenient-off",
+]
 
 [[ability]]
 id = "number.equals"
 upstream = "PhoneNumber::equals"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#equals-different-spelling",
+    "conformance/fixtures/core.json#equals-ignores-extension",
+    "conformance/fixtures/core.json#equals-unparseable",
+]
 
 [[ability]]
 id = "number.not-equals"
 upstream = "PhoneNumber::notEquals"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#not-equals-unparseable",
+    "conformance/fixtures/core.json#not-equals-different-number",
+]
 
 [[ability]]
 id = "number.raw"
 upstream = "PhoneNumber::getRawNumber"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "conformance/fixtures/core.json#raw-exact-whitespace",
+]
 
 [[ability]]
 id = "number.libphone-object"
 upstream = "PhoneNumber::toLibPhoneObject"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#parsed-leading-zero-extension",
+]
 
 [[ability]]
 id = "number.to-json"
 upstream = "PhoneNumber::toJson"
-status = "planned"
+status = "diverged"
+reason = "Rust serializes canonical phone text as a JSON string; PHP JSON_NUMERIC_CHECK can change the wire type to a number."
+tests = [
+    "conformance/fixtures/core.json#json-canonical-string",
+    "conformance/fixtures/core.json#json-numeric-option",
+]
 
 [[ability]]
 id = "number.json-serialize"
 upstream = "PhoneNumber::jsonSerialize"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#json-scalar-e164",
+]
 
 [[ability]]
 id = "number.serialize"
 upstream = "PhoneNumber::__serialize"
-status = "planned"
+status = "diverged"
+reason = "Rust serializes a canonical string through Serde instead of emitting the PHP runtime object format and its number field."
+tests = [
+    "conformance/fixtures/core.json#serialize-canonical-payload",
+]
 
 [[ability]]
 id = "number.unserialize"
 upstream = "PhoneNumber::__unserialize"
-status = "planned"
+status = "diverged"
+reason = "Serde restores an E.164 string. PHP runtime object data must first be converted to that string."
+tests = [
+    "conformance/fixtures/core.json#unserialize-canonical-payload",
+]
 
 [[ability]]
 id = "number.display"
 upstream = "PhoneNumber::__toString"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#display-canonical",
+    "conformance/fixtures/core.json#display-raw-on-parse-error",
+]
 
 [[ability]]
 id = "number.macros"
 upstream = "PhoneNumber uses Macroable"
-status = "planned"
+status = "diverged"
+reason = "Rust extension traits provide typed methods. PHP runtime macro registration, mixins, inspection, flushing and dispatch are unavailable."
+tests = [
+    "crates/laravel-rust-phone-core/tests/parity.rs::extensions_are_ordinary_traits",
+]
 
 [[ability]]
 id = "helper.phone"
 upstream = "phone($number, $country = null, $format = null)"
-status = "planned"
+status = "covered"
+tests = [
+    "conformance/fixtures/core.json#helper-create",
+    "conformance/fixtures/core.json#helper-format",
+]
 
 [[ability]]
 id = "rule.data"

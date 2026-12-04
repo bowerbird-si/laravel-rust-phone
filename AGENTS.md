@@ -39,7 +39,8 @@ matching one before you start:
 
 | Path | What |
 | --- | --- |
-| `crates/laravel-rust-phone/` | The crate |
+| `crates/laravel-rust-phone/` | The Laravel package |
+| `crates/laravel-rust-phone-core/` | Framework-free number behavior |
 | `docs/` | User documentation, published on oss.bowerbird.si |
 | `design/` | Specs, decisions, threat model |
 | `conformance/` | The PHP oracle |

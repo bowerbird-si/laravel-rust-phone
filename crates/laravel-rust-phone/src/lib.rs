@@ -8,6 +8,8 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+pub use laravel_rust_phone_core::*;
+
 /// The version of this crate.
 ///
 /// ```
