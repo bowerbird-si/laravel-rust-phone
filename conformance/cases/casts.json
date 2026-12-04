@@ -1,0 +1,291 @@
+{
+  "cases": [
+    {
+      "id": "cast-hints-field-overrides-literal",
+      "ability": "cast.country-hints",
+      "input": {
+        "attributes": {
+          "BE": "NL",
+          "phone_country": "US",
+          "settings": {
+            "country": "CH"
+          }
+        },
+        "parameters": [
+          "BE",
+          "settings.country",
+          "GB",
+          "ZZ"
+        ]
+      }
+    },
+    {
+      "id": "cast-hints-prefix-before-implicit",
+      "ability": "cast.country-hints",
+      "input": {
+        "attributes": {
+          "phone_country": "NL"
+        },
+        "parameters": [
+          "FR"
+        ]
+      }
+    },
+    {
+      "id": "cast-e164-reads-international",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "+32470123456"
+      }
+    },
+    {
+      "id": "cast-e164-reads-spaced-text",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "+32 470 12 34 56"
+      }
+    },
+    {
+      "id": "cast-e164-reads-parseable-invalid",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "+32470123"
+      }
+    },
+    {
+      "id": "cast-e164-rejects-unknown-region",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "+19995551234"
+      },
+      "error": "stored_number"
+    },
+    {
+      "id": "cast-e164-rejects-local-text",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "0470123456",
+        "attributes": {
+          "phone_country": "BE"
+        }
+      },
+      "error": "stored_number"
+    },
+    {
+      "id": "cast-e164-reads-null",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": null
+      }
+    },
+    {
+      "id": "cast-e164-reads-empty",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": ""
+      }
+    },
+    {
+      "id": "cast-e164-reads-zero",
+      "ability": "cast.e164.get",
+      "input": {
+        "value": "0"
+      }
+    },
+    {
+      "id": "cast-e164-writes-implicit-country",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "0470123456",
+        "attributes": {
+          "phone_country": "BE"
+        }
+      }
+    },
+    {
+      "id": "cast-e164-writes-explicit-country",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "0470123456",
+        "attributes": {
+          "billing_country": "BE"
+        },
+        "parameters": [
+          "billing_country"
+        ]
+      }
+    },
+    {
+      "id": "cast-e164-writes-phone-object",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "0470123456",
+        "from_phone": true,
+        "countries": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "cast-e164-writes-international",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "+32470123456",
+        "parameters": [
+          "US"
+        ]
+      }
+    },
+    {
+      "id": "cast-e164-writes-unknown-region",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "+19995551234"
+      }
+    },
+    {
+      "id": "cast-e164-rejects-missing-country",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "0470123456"
+      },
+      "error": "parse"
+    },
+    {
+      "id": "cast-e164-writes-null",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": null
+      }
+    },
+    {
+      "id": "cast-e164-writes-zero",
+      "ability": "cast.e164.set",
+      "input": {
+        "value": "0"
+      }
+    },
+    {
+      "id": "cast-e164-serializes-canonical",
+      "ability": "cast.e164.serialize",
+      "input": {
+        "value": "+32 470 12 34 56"
+      }
+    },
+    {
+      "id": "cast-e164-serializes-null",
+      "ability": "cast.e164.serialize",
+      "input": {
+        "value": null
+      }
+    },
+    {
+      "id": "cast-raw-reads-implicit-country",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": "0470 12 34 56",
+        "attributes": {
+          "phone_country": "BE"
+        }
+      }
+    },
+    {
+      "id": "cast-raw-reads-explicit-country",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": "0470123456",
+        "attributes": {
+          "billing_country": "BE"
+        },
+        "parameters": [
+          "billing_country"
+        ]
+      }
+    },
+    {
+      "id": "cast-raw-reads-international-without-country",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": "+32470123456"
+      }
+    },
+    {
+      "id": "cast-raw-rejects-missing-country",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": "0470123456"
+      },
+      "error": "missing_country"
+    },
+    {
+      "id": "cast-raw-reads-null",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": null
+      }
+    },
+    {
+      "id": "cast-raw-reads-empty",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": ""
+      }
+    },
+    {
+      "id": "cast-raw-reads-zero",
+      "ability": "cast.raw.get",
+      "input": {
+        "value": "0"
+      }
+    },
+    {
+      "id": "cast-raw-writes-original-text",
+      "ability": "cast.raw.set",
+      "input": {
+        "value": "0470 12 34 56"
+      }
+    },
+    {
+      "id": "cast-raw-writes-phone-object",
+      "ability": "cast.raw.set",
+      "input": {
+        "value": "0470 12 34 56",
+        "from_phone": true,
+        "countries": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "cast-raw-writes-null",
+      "ability": "cast.raw.set",
+      "input": {
+        "value": null
+      }
+    },
+    {
+      "id": "cast-raw-writes-zero",
+      "ability": "cast.raw.set",
+      "input": {
+        "value": "0"
+      }
+    },
+    {
+      "id": "cast-raw-serializes-original",
+      "ability": "cast.raw.serialize",
+      "input": {
+        "value": "0470 12 34 56",
+        "attributes": {
+          "phone_country": "BE"
+        }
+      }
+    },
+    {
+      "id": "cast-raw-serializes-null",
+      "ability": "cast.raw.serialize",
+      "input": {
+        "value": null
+      }
+    }
+  ]
+}
