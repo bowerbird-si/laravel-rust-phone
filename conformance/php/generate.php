@@ -7,6 +7,7 @@ use libphonenumber\NumberParseException;
 use Propaganistas\LaravelPhone\PhoneNumber;
 
 require __DIR__.'/vendor/autoload.php';
+require __DIR__.'/laravel.php';
 
 $root = dirname(__DIR__);
 $packages = [];
@@ -38,8 +39,21 @@ foreach (glob($root.'/cases/*.json') ?: [] as $path) {
             $expected = ['value' => evaluate($case['ability'], $case['input'])];
         } catch (NumberParseException $error) {
             $expected = ['error' => 'parse'];
+        } catch (UnexpectedValueException) {
+            $expected = ['error' => 'stored_number'];
         } catch (InvalidArgumentException $error) {
-            $expected = ['error' => 'invalid_argument'];
+            $expected = ['error' => str_starts_with($error->getMessage(), 'Missing country specification')
+                ? 'missing_country' : 'invalid_argument'];
+        } catch (TypeError $error) {
+            if (!str_contains($error->getMessage(), 'getCountryFieldValue()')) {
+                throw $error;
+            }
+            $expected = ['error' => 'country_type'];
+        } catch (LogicException $error) {
+            if ($error->getMessage() !== 'Cannot use "type" and "notType" simultaneously') {
+                throw $error;
+            }
+            $expected = ['error' => 'configuration'];
         }
         if (($expected['error'] ?? null) !== ($case['error'] ?? null)) {
             throw new LogicException("Unexpected result category in {$id}: ".json_encode($expected));
@@ -62,6 +76,13 @@ foreach (glob($root.'/cases/*.json') ?: [] as $path) {
 /** @param array<string, mixed> $input */
 function evaluate(string $ability, array $input): mixed
 {
+    if (str_starts_with($ability, 'rule.')) {
+        return validationCase($ability, $input);
+    }
+    if (str_starts_with($ability, 'cast.')) {
+        return castCase($ability, $input);
+    }
+
     $number = $input['number'] ?? '';
     $countries = $input['countries'] ?? null;
     $phone = (new PhoneNumber($number, $countries))->lenient($input['lenient'] ?? false);

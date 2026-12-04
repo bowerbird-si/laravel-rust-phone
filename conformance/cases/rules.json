@@ -1,0 +1,576 @@
+{
+  "cases": [
+    {
+      "id": "rule-valid-international",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        }
+      }
+    },
+    {
+      "id": "rule-national-without-country",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        }
+      }
+    },
+    {
+      "id": "rule-invalid-number",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": "bad input"
+        }
+      }
+    },
+    {
+      "id": "rule-numeric-phone",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": 6502530000
+        },
+        "options": {
+          "countries": [
+            "US"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-array-phone",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": [
+            "+32470123456"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-nullable",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": null
+        },
+        "nullable": true
+      }
+    },
+    {
+      "id": "rule-required-if",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": null,
+          "contact": "phone"
+        },
+        "required_if": [
+          "contact",
+          "phone"
+        ]
+      }
+    },
+    {
+      "id": "rule-explicit-country",
+      "ability": "rule.country",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        },
+        "options": {
+          "countries": [
+            "US",
+            "be"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-explicit-disallows-other-international",
+      "ability": "rule.country",
+      "input": {
+        "data": {
+          "phone": "+16502530000"
+        },
+        "options": {
+          "countries": [
+            "BE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-implicit-field",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "phone": "0470123456",
+          "phone_country": "be"
+        }
+      }
+    },
+    {
+      "id": "rule-implicit-field-null",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "phone": "+32470123456",
+          "phone_country": null
+        }
+      }
+    },
+    {
+      "id": "rule-implicit-field-scalar",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "phone": "+32470123456",
+          "phone_country": 17
+        }
+      }
+    },
+    {
+      "id": "rule-malformed-country-array",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "phone": "+32470123456",
+          "phone_country": [
+            "BE"
+          ]
+        }
+      },
+      "error": "country_type"
+    },
+    {
+      "id": "rule-nested-implicit-field",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "profile": {
+            "phone": "0470123456",
+            "phone_country": "BE"
+          }
+        },
+        "field": "profile.phone"
+      }
+    },
+    {
+      "id": "rule-array-implicit-field",
+      "ability": "rule.data",
+      "input": {
+        "data": {
+          "members": [
+            {
+              "phone": "0470123456",
+              "phone_country": "BE"
+            },
+            {
+              "phone": "0612345678",
+              "phone_country": "NL"
+            }
+          ]
+        },
+        "field": "members.*.phone"
+      }
+    },
+    {
+      "id": "rule-country-field-overrides-implicit",
+      "ability": "rule.country-field",
+      "input": {
+        "data": {
+          "phone": "0470123456",
+          "phone_country": "US",
+          "billing": {
+            "country": "be"
+          }
+        },
+        "options": {
+          "country_field": "billing.country"
+        }
+      }
+    },
+    {
+      "id": "rule-country-field-first",
+      "ability": "rule.country-field",
+      "input": {
+        "data": {
+          "phone": "0612345678",
+          "phone_country": "FR"
+        },
+        "options": {
+          "countries": [
+            "NL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-array-explicit-root-field",
+      "ability": "rule.country-field",
+      "input": {
+        "data": {
+          "members": [
+            {
+              "phone": "0470123456"
+            }
+          ],
+          "billing": {
+            "country": "BE"
+          }
+        },
+        "field": "members.*.phone",
+        "options": {
+          "country_field": "billing.country"
+        }
+      }
+    },
+    {
+      "id": "rule-type-allow-mobile",
+      "ability": "rule.type",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        },
+        "options": {
+          "allow_types": [
+            "MOBILE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-type-reject-fixed",
+      "ability": "rule.type",
+      "input": {
+        "data": {
+          "phone": "+3225551234"
+        },
+        "options": {
+          "allow_types": [
+            "MOBILE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-type-block-mobile",
+      "ability": "rule.not-type",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        },
+        "options": {
+          "block_types": [
+            "mobile"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-type-conflicting",
+      "ability": "rule.not-type",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        },
+        "options": {
+          "allow_types": [
+            "mobile"
+          ],
+          "block_types": [
+            "fixed_line"
+          ]
+        }
+      },
+      "error": "configuration"
+    },
+    {
+      "id": "rule-mobile-ambiguous",
+      "ability": "rule.mobile",
+      "input": {
+        "data": {
+          "phone": "+16502530000"
+        },
+        "options": {
+          "mobile": true
+        }
+      }
+    },
+    {
+      "id": "rule-fixed-ambiguous",
+      "ability": "rule.fixed-line",
+      "input": {
+        "data": {
+          "phone": "+16502530000"
+        },
+        "options": {
+          "fixed_line": true
+        }
+      }
+    },
+    {
+      "id": "rule-international-outside-country-list",
+      "ability": "rule.international",
+      "input": {
+        "data": {
+          "phone": "+16502530000"
+        },
+        "options": {
+          "countries": [
+            "BE"
+          ],
+          "international": true
+        }
+      }
+    },
+    {
+      "id": "rule-international-keeps-local-hints",
+      "ability": "rule.international",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        },
+        "options": {
+          "countries": [
+            "BE"
+          ],
+          "international": true
+        }
+      }
+    },
+    {
+      "id": "rule-possible-length",
+      "ability": "rule.lenient",
+      "input": {
+        "data": {
+          "phone": "1234567890"
+        },
+        "options": {
+          "countries": [
+            "US"
+          ],
+          "lenient": true
+        }
+      }
+    },
+    {
+      "id": "rule-default-country-missing",
+      "ability": "rule.default-country",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        }
+      }
+    },
+    {
+      "id": "rule-default-country-local",
+      "ability": "rule.default-country",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        },
+        "defaults": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "rule-explicit-overrides-default",
+      "ability": "rule.default-country",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        },
+        "defaults": [
+          "BE"
+        ],
+        "options": {
+          "countries": [
+            "NL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-default-country-combines-with-field",
+      "ability": "rule.default-country",
+      "input": {
+        "data": {
+          "phone": "0470123456",
+          "billing_country": "NL"
+        },
+        "defaults": [
+          "BE"
+        ],
+        "options": {
+          "country_field": "billing_country"
+        }
+      }
+    },
+    {
+      "id": "rule-parameters-country-key-wins",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+31612345678",
+          "BE": "NL"
+        },
+        "parameters": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-null-key-wins",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+31612345678",
+          "BE": null
+        },
+        "parameters": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-type-wins",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+3225551234",
+          "mobile": "BE"
+        },
+        "parameters": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-last-field-wins",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+31612345678",
+          "first": "BE",
+          "second": "NL"
+        },
+        "parameters": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-country-cannot-set-flag",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+31612345678",
+          "country": "international"
+        },
+        "parameters": [
+          "BE",
+          "country"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-lenient-case-insensitive",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "1234567890"
+        },
+        "parameters": [
+          "US",
+          "LeNiENt"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-case-insensitive-block",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        },
+        "parameters": [
+          "!MoBiLe"
+        ]
+      }
+    },
+    {
+      "id": "rule-parameters-ignores-unknown",
+      "ability": "rule.parameters",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        },
+        "parameters": [
+          "unknown_option"
+        ]
+      }
+    },
+    {
+      "id": "rule-alias-with-wildcard",
+      "ability": "rule.alias",
+      "input": {
+        "data": {
+          "members": [
+            {
+              "phone": "0470123456",
+              "country": "BE"
+            },
+            {
+              "phone": "0612345678",
+              "country": "NL"
+            }
+          ]
+        },
+        "field": "members.*.phone",
+        "parameters": [
+          "members.*.country"
+        ]
+      }
+    },
+    {
+      "id": "rule-alias-with-region",
+      "ability": "rule.alias",
+      "input": {
+        "data": {
+          "phone": "0470123456"
+        },
+        "parameters": [
+          "BE"
+        ]
+      }
+    },
+    {
+      "id": "rule-typed-factory",
+      "ability": "rule.factory",
+      "input": {
+        "data": {
+          "phone": "+32470123456"
+        }
+      }
+    },
+    {
+      "id": "rule-translated-message",
+      "ability": "rule.translation",
+      "input": {
+        "data": {
+          "phone": "bad input"
+        },
+        "message": "Ongeldig telefoonnummer voor :attribute."
+      }
+    }
+  ]
+}
