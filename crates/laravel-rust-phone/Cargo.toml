@@ -1,9 +1,9 @@
 [package]
 name = "laravel-rust-phone"
-description = "Parse, validate, format, and store phone numbers in Laravel for Rust. Community package, not affiliated with Laravel."
+description = "Rust port of propaganistas/laravel-phone for parsing, validation, formatting, and model storage. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-phone"
 readme = "README.md"
-keywords = ["laravel", "phone"]
+keywords = ["laravel", "laravel-phone", "propaganistas", "phone", "e164"]
 categories = ["web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true

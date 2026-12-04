@@ -2,16 +2,17 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.1.1"
-commit = "38eaecb09aa87f0e5e4f616ef1d477c17272f4a5"
+version = "0.1.5"
+commit = "96499e6ff770c461a56267f63a3ee2c73a530305"
 
 [package]
 name = "laravel-rust-phone"
 slug = "phone"
 language = "rust"
 kind = "port"
-description = "Parse, validate, format, and store phone numbers in Laravel for Rust."
+description = "Rust port of propaganistas/laravel-phone for parsing, validation, formatting, and storage."
 laravel = true
+status = "pre-release"
 maintenance = "active"          # active | maintenance | unmaintained
 security_sensitive = false
 trust_line = false              # the maintainers' decision; shows the trust line in the README
