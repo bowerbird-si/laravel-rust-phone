@@ -666,6 +666,48 @@
           ]
         }
       }
+    },
+    {
+      "id": "rule-numeric-phone-rounding",
+      "ability": "rule.validate",
+      "input": {
+        "data": {
+          "phone": 6502530000.00001
+        },
+        "options": {
+          "countries": [
+            "US"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-cross-depth-wildcard-numeric-object-key",
+      "ability": "rule.alias",
+      "input": {
+        "field": "data.2026.members.*.phone",
+        "parameters": [
+          "countries.*"
+        ],
+        "data": {
+          "data": {
+            "2026": {
+              "members": [
+                {
+                  "phone": "0470123456"
+                },
+                {
+                  "phone": "0612345678"
+                }
+              ]
+            }
+          },
+          "countries": [
+            "BE",
+            "NL"
+          ]
+        }
+      }
     }
   ]
 }

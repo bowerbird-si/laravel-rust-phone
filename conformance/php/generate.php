@@ -67,7 +67,7 @@ foreach (glob($root.'/cases/*.json') ?: [] as $path) {
     }
     $fixture = ['generated_by' => $provenance, 'cases' => $cases];
     $json = json_encode($fixture, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES |
-        JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
     if (file_put_contents($root.'/fixtures/'.basename($path), $json."\n") === false) {
         throw new RuntimeException("Cannot write fixture for {$path}");
     }

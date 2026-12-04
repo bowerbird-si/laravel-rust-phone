@@ -205,7 +205,7 @@ impl<'a> Options<'a> {
             } else if let Ok(kind) = token.parse() {
                 options.allowed.push(kind);
             } else {
-                let key = expand_wildcards(token, field.name);
+                let key = expand_wildcards(token, field);
                 if input_at(field.input, &key).is_some() {
                     options.country_field = Some(key);
                 } else if is_valid_country(token) {
@@ -237,16 +237,22 @@ fn input_at<'a>(input: &'a InputObject, path: &str) -> Option<&'a InputValue> {
     })
 }
 
-fn expand_wildcards<'a>(path: &'a str, field: &str) -> Cow<'a, str> {
+fn expand_wildcards<'a>(path: &'a str, field: &Field<'_>) -> Cow<'a, str> {
     if !path.contains('*') {
         return Cow::Borrowed(path);
     }
 
-    let concrete: Vec<_> = field.split('.').collect();
-    let mut indices = concrete
-        .iter()
-        .copied()
-        .filter(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()));
+    let concrete: Vec<_> = field.name.split('.').collect();
+    let mut value = concrete.first().and_then(|key| field.input.get(*key));
+    let mut indices = concrete.iter().copied().skip(1).filter(|segment| {
+        let collection = value.is_some_and(InputValue::is_array);
+        value = value.and_then(|value| match value {
+            InputValue::Array(items) => items.get(segment.parse::<usize>().ok()?),
+            InputValue::Object(entries) => entries.get(*segment),
+            _ => None,
+        });
+        collection
+    });
     let mut same_prefix = true;
     let path = path
         .split('.')
@@ -272,22 +278,68 @@ fn expand_wildcards<'a>(path: &'a str, field: &str) -> Cow<'a, str> {
 fn scalar_text(value: &InputValue) -> Option<Cow<'_, str>> {
     match value {
         InputValue::String(text) => Some(Cow::Borrowed(text)),
-        InputValue::Number(number) => {
-            let text = if number.as_u64().is_some() || number.as_i64().is_some() {
-                number.to_string()
-            } else {
-                number.as_f64()?.to_string()
-            };
-            Some(Cow::Owned(text))
-        }
+        InputValue::Number(number) => integral_text(&number.to_string()).map(Cow::Owned),
         InputValue::Bool(value) => Some(Cow::Borrowed(if *value { "1" } else { "" })),
         _ => None,
     }
+}
+
+// JSON decimals and exponents can encode an integer. Preserve its exact digits
+// by shifting the decimal point in the text instead of rounding an f64.
+fn integral_text(raw: &str) -> Option<String> {
+    if !raw.contains(['.', 'e', 'E']) {
+        return Some(raw.to_owned());
+    }
+    let (mantissa, exponent) = match raw.split_once(['e', 'E']) {
+        Some((mantissa, exponent)) => (mantissa, exponent.parse::<i32>().ok()?),
+        None => (raw, 0),
+    };
+    let (sign, mantissa) = mantissa
+        .strip_prefix('-')
+        .map_or(("", mantissa), |digits| ("-", digits));
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let magnitude = format!("{whole}{fraction}");
+    let digits = magnitude.trim_start_matches('0');
+    if digits.is_empty() {
+        return Some("0".to_owned());
+    }
+
+    let shift = exponent.checked_sub(i32::try_from(fraction.len()).ok()?)?;
+    if shift < 0 {
+        let split = digits.len().checked_sub(shift.unsigned_abs() as usize)?;
+        let (integer, remainder) = digits.split_at(split);
+        return remainder
+            .bytes()
+            .all(|digit| digit == b'0')
+            .then(|| format!("{sign}{integer}"));
+    }
+
+    let zeros = shift as usize;
+    if sign.len() + digits.len() + zeros > 250 {
+        return None;
+    }
+    Some(format!("{sign}{digits}{}", "0".repeat(zeros)))
 }
 
 fn country_value(value: Option<&InputValue>) -> Result<Option<Cow<'_, str>>, ()> {
     match value {
         None | Some(InputValue::Null) => Ok(None),
         Some(value) => scalar_text(value).map(Some).ok_or(()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::integral_text;
+
+    #[test]
+    fn numeric_inputs_are_normalized_without_rounding() {
+        assert_eq!(integral_text("6502530000.0").as_deref(), Some("6502530000"));
+        assert_eq!(integral_text("6.50253e9").as_deref(), Some("6502530000"));
+        assert_eq!(integral_text("650253000000e-2").as_deref(), Some("6502530000"));
+        assert_eq!(integral_text("6502530000.00000000001"), None);
+        assert_eq!(integral_text("6502530000.00001"), None);
+        assert_eq!(integral_text("65025300001e-1"), None);
+        assert_eq!(integral_text("6e300"), None);
     }
 }

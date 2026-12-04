@@ -65,3 +65,6 @@ Raw values serialize as stored text even if the country has not been resolved.
 The Rust parser normalizes Unicode decimal digits such as Devanagari, which
 the pinned PHP parser rejects. Both parsers limit input to 250 characters after
 trimming the ASCII whitespace recognized by PHP.
+
+Submit phone numbers as strings to keep leading zeros. The Rust rule accepts
+integer-valued numbers but rejects fractions that PHP might round during conversion.

@@ -25,7 +25,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 177
+count = 179
 source = "self"
 
 [parity]
@@ -355,9 +355,11 @@ tests = [
 [[ability]]
 id = "rule.validate"
 upstream = "Phone::validate"
-status = "covered"
+status = "diverged"
+reason = "Integer-valued decimal input is accepted when it can be represented exactly. Fractional input fails instead of being rounded into a different number by PHP-style string coercion."
 core = true
 tests = [
+    "conformance/fixtures/rules.json#rule-numeric-phone-rounding",
     "conformance/fixtures/rules.json#rule-numeric-phone-decimal",
     "conformance/fixtures/rules.json#rule-valid-international",
     "conformance/fixtures/rules.json#rule-national-without-country",
@@ -475,6 +477,7 @@ upstream = "PhoneServiceProvider registers dependent phone rule"
 status = "diverged"
 reason = "The Rust framework accepts typed rules. Use the compatibility parameter builder instead of registering a global phone string alias."
 tests = [
+    "conformance/fixtures/rules.json#rule-cross-depth-wildcard-numeric-object-key",
     "conformance/fixtures/rules.json#rule-cross-depth-wildcard",
     "conformance/fixtures/rules.json#rule-cross-depth-wildcard-invalid-member",
     "crates/laravel-rust-phone/tests/laravel_parity.rs::collection_rules_reject_an_invalid_member",

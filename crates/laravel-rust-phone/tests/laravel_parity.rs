@@ -90,7 +90,10 @@ async fn shared_rule_fixtures() {
     for case in fixture["cases"].as_array().unwrap() {
         let id = text(&case["id"]);
         let input = &case["input"];
-        let expected = if id == "rule-malformed-country-array" {
+        if id == "rule-numeric-phone-decimal" {
+            assert!(input["data"]["phone"].as_number().unwrap().is_f64(), "{id}");
+        }
+        let expected = if matches!(id, "rule-malformed-country-array" | "rule-numeric-phone-rounding") {
             json!({"value": false})
         } else {
             case["expected"].clone()
@@ -208,19 +211,19 @@ struct Member {
 
 #[tokio::test]
 async fn collection_rules_reject_an_invalid_member() {
-    let rules = Rules::new().each::<Member>("members");
+    let rules = Rules::new().each::<Member>("data.2026.members");
     let valid = json!({
-        "members": [{"phone": "0470123456"}, {"phone": "0612345678"}],
+        "data": {"2026": {"members": [{"phone": "0470123456"}, {"phone": "0612345678"}]}},
         "countries": ["BE", "NL"]
     });
     rules.validate(valid.as_object().unwrap()).await.unwrap();
 
     let mut invalid = valid;
-    invalid["members"][1]["phone"] = json!("invalid");
+    invalid["data"]["2026"]["members"][1]["phone"] = json!("invalid");
     let Err(ValidationError::Invalid(errors)) = rules.validate(invalid.as_object().unwrap()).await else {
         panic!("expected Laravel to reject the second member");
     };
-    assert!(errors.errors().contains_key("members.1.phone"));
+    assert!(errors.errors().contains_key("data.2026.members.1.phone"));
 }
 
 #[test]
