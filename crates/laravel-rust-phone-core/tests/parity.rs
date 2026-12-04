@@ -1,4 +1,5 @@
 //! Differential tests against the pinned Laravel Phone fixture set.
+#![allow(clippy::unwrap_used)]
 
 use laravel_rust_phone_core::{
     Error, PhoneNumber, PhoneNumberFormat, PhoneNumberType, is_valid_country, phone,
