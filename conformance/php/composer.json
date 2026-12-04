@@ -1,13 +1,9 @@
 {
-    "name": "bowerbird-si/laravel-rust-phone-conformance",
-    "description": "The PHP oracle for laravel-rust-phone's conformance fixtures.",
-    "type": "project",
-    "license": "MIT",
-    "require": {
-        "php": "^8.4",
-        "propaganistas/laravel-phone": "6.1.0"
-    },
-    "config": {
-        "sort-packages": true
-    }
+  "require": {
+    "php": "~8.5.0",
+    "propaganistas/laravel-phone": "6.1.0",
+    "giggsey/libphonenumber-for-php-lite": "9.0.44",
+    "laravel/framework": "13.45.0"
+  },
+  "config": {"sort-packages": true, "platform": {"php": "8.5.0"}}
 }

@@ -11,31 +11,294 @@ url = "https://github.com/Propaganistas/Laravel-Phone"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
+"giggsey/libphonenumber-for-php-lite" = "9.0.44"
+"laravel/framework" = "v13.45.0"
 "propaganistas/laravel-phone" = "6.1.0"
 
 [regenerate]
-setup = "install-php-extensions @composer >/dev/null"
+setup = "install-php-extensions mbstring @composer >/dev/null"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 90
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-04
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# See the shared fixture contract in conformance/README.md.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of propaganistas/laravel-phone"
+id = "number.construct"
+upstream = "PhoneNumber::__construct"
 status = "planned"
 core = true
+
+[[ability]]
+id = "number.country"
+upstream = "PhoneNumber::getCountry"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.is-of-country"
+upstream = "PhoneNumber::isOfCountry"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.valid-country"
+upstream = "PhoneNumber::isValidCountry"
+status = "planned"
+
+[[ability]]
+id = "number.type"
+upstream = "PhoneNumber::getType"
+status = "planned"
+
+[[ability]]
+id = "number.is-of-type"
+upstream = "PhoneNumber::isOfType"
+status = "planned"
+
+[[ability]]
+id = "number.normalize-type"
+upstream = "PhoneNumber::normalizeType"
+status = "planned"
+
+[[ability]]
+id = "number.format"
+upstream = "PhoneNumber::format"
+status = "planned"
+
+[[ability]]
+id = "number.format-international"
+upstream = "PhoneNumber::formatInternational"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.format-national"
+upstream = "PhoneNumber::formatNational"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.format-e164"
+upstream = "PhoneNumber::formatE164"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.format-rfc3966"
+upstream = "PhoneNumber::formatRFC3966"
+status = "planned"
+
+[[ability]]
+id = "number.normalize-format"
+upstream = "PhoneNumber::normalizeFormat"
+status = "planned"
+
+[[ability]]
+id = "number.format-from-country"
+upstream = "PhoneNumber::formatForCountry"
+status = "planned"
+
+[[ability]]
+id = "number.format-mobile-dialing"
+upstream = "PhoneNumber::formatForMobileDialingInCountry"
+status = "planned"
+
+[[ability]]
+id = "number.valid"
+upstream = "PhoneNumber::isValid"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.lenient"
+upstream = "PhoneNumber::lenient"
+status = "planned"
+
+[[ability]]
+id = "number.equals"
+upstream = "PhoneNumber::equals"
+status = "planned"
+
+[[ability]]
+id = "number.not-equals"
+upstream = "PhoneNumber::notEquals"
+status = "planned"
+
+[[ability]]
+id = "number.raw"
+upstream = "PhoneNumber::getRawNumber"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.libphone-object"
+upstream = "PhoneNumber::toLibPhoneObject"
+status = "planned"
+
+[[ability]]
+id = "number.to-json"
+upstream = "PhoneNumber::toJson"
+status = "planned"
+
+[[ability]]
+id = "number.json-serialize"
+upstream = "PhoneNumber::jsonSerialize"
+status = "planned"
+
+[[ability]]
+id = "number.serialize"
+upstream = "PhoneNumber::__serialize"
+status = "planned"
+
+[[ability]]
+id = "number.unserialize"
+upstream = "PhoneNumber::__unserialize"
+status = "planned"
+
+[[ability]]
+id = "number.display"
+upstream = "PhoneNumber::__toString"
+status = "planned"
+
+[[ability]]
+id = "number.macros"
+upstream = "PhoneNumber uses Macroable"
+status = "planned"
+
+[[ability]]
+id = "helper.phone"
+upstream = "phone($number, $country = null, $format = null)"
+status = "planned"
+
+[[ability]]
+id = "rule.data"
+upstream = "Phone::setData"
+status = "planned"
+
+[[ability]]
+id = "rule.validate"
+upstream = "Phone::validate"
+status = "planned"
+core = true
+
+[[ability]]
+id = "rule.country"
+upstream = "Phone::country"
+status = "planned"
+core = true
+
+[[ability]]
+id = "rule.country-field"
+upstream = "Phone::countryField"
+status = "planned"
+core = true
+
+[[ability]]
+id = "rule.type"
+upstream = "Phone::type"
+status = "planned"
+
+[[ability]]
+id = "rule.not-type"
+upstream = "Phone::notType"
+status = "planned"
+
+[[ability]]
+id = "rule.mobile"
+upstream = "Phone::mobile"
+status = "planned"
+
+[[ability]]
+id = "rule.fixed-line"
+upstream = "Phone::fixed_line"
+status = "planned"
+
+[[ability]]
+id = "rule.lenient"
+upstream = "Phone::lenient"
+status = "planned"
+
+[[ability]]
+id = "rule.international"
+upstream = "Phone::international"
+status = "planned"
+
+[[ability]]
+id = "rule.parameters"
+upstream = "Phone::setParameters"
+status = "planned"
+
+[[ability]]
+id = "rule.default-country"
+upstream = "Phone::setDefaultCountry"
+status = "planned"
+
+[[ability]]
+id = "rule.alias"
+upstream = "PhoneServiceProvider registers dependent phone rule"
+status = "planned"
+
+[[ability]]
+id = "rule.factory"
+upstream = "PhoneServiceProvider registers Rule::phone"
+status = "planned"
+
+[[ability]]
+id = "rule.translation"
+upstream = "validation.phone"
+status = "planned"
+
+[[ability]]
+id = "provider.discovery"
+upstream = "Composer provider discovery and PhoneServiceProvider::register"
+status = "planned"
+
+[[ability]]
+id = "cast.country-hints"
+upstream = "PhoneNumberCast::__construct and getPossibleCountries"
+status = "planned"
+
+[[ability]]
+id = "cast.e164.get"
+upstream = "E164PhoneNumberCast::get"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cast.e164.set"
+upstream = "E164PhoneNumberCast::set"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cast.e164.serialize"
+upstream = "E164PhoneNumberCast::serialize"
+status = "planned"
+
+[[ability]]
+id = "cast.raw.get"
+upstream = "RawPhoneNumberCast::get"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cast.raw.set"
+upstream = "RawPhoneNumberCast::set"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cast.raw.serialize"
+upstream = "RawPhoneNumberCast::serialize"
+status = "planned"

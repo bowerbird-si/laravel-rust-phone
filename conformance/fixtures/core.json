@@ -1,0 +1,1191 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "giggsey/libphonenumber-for-php-lite": "9.0.44",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "illuminate/auth": null,
+            "illuminate/broadcasting": null,
+            "illuminate/bus": null,
+            "illuminate/cache": null,
+            "illuminate/collections": null,
+            "illuminate/concurrency": null,
+            "illuminate/conditionable": null,
+            "illuminate/config": null,
+            "illuminate/console": null,
+            "illuminate/container": null,
+            "illuminate/contracts": null,
+            "illuminate/cookie": null,
+            "illuminate/database": null,
+            "illuminate/encryption": null,
+            "illuminate/events": null,
+            "illuminate/filesystem": null,
+            "illuminate/hashing": null,
+            "illuminate/http": null,
+            "illuminate/image": null,
+            "illuminate/json-schema": null,
+            "illuminate/log": null,
+            "illuminate/macroable": null,
+            "illuminate/mail": null,
+            "illuminate/notifications": null,
+            "illuminate/pagination": null,
+            "illuminate/pipeline": null,
+            "illuminate/process": null,
+            "illuminate/queue": null,
+            "illuminate/redis": null,
+            "illuminate/reflection": null,
+            "illuminate/routing": null,
+            "illuminate/session": null,
+            "illuminate/support": null,
+            "illuminate/testing": null,
+            "illuminate/translation": null,
+            "illuminate/validation": null,
+            "illuminate/view": null,
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "monolog/monolog": "3.13.0",
+            "mtdowling/cron-expression": null,
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "propaganistas/laravel-phone": "6.1.0",
+            "psr/clock": "1.0.0",
+            "psr/clock-implementation": null,
+            "psr/container": "2.0.2",
+            "psr/container-implementation": null,
+            "psr/event-dispatcher": "1.0.0",
+            "psr/event-dispatcher-implementation": null,
+            "psr/http-client": "1.0.3",
+            "psr/http-client-implementation": null,
+            "psr/http-factory": "1.1.0",
+            "psr/http-factory-implementation": null,
+            "psr/http-message": "2.0",
+            "psr/http-message-implementation": null,
+            "psr/log": "3.0.2",
+            "psr/log-implementation": null,
+            "psr/simple-cache": "3.0.0",
+            "psr/simple-cache-implementation": null,
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "rhumsaa/uuid": null,
+            "spatie/once": null,
+            "symfony/clock": "v8.2.0",
+            "symfony/console": "v8.2.0",
+            "symfony/css-selector": "v8.2.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.2.0",
+            "symfony/event-dispatcher": "v8.2.0",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/event-dispatcher-implementation": null,
+            "symfony/finder": "v8.2.0",
+            "symfony/http-foundation": "v8.2.0",
+            "symfony/http-kernel": "v8.2.0",
+            "symfony/mailer": "v8.2.0",
+            "symfony/mime": "v8.2.0",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-deepclone": "v1.43.2",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/process": "v8.2.0",
+            "symfony/routing": "v8.2.0",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.2.0",
+            "symfony/translation": "v8.2.0",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/translation-implementation": null,
+            "symfony/uid": "v8.2.0",
+            "symfony/var-dumper": "v8.2.0",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        },
+        "format_version": 1
+    },
+    "cases": [
+        {
+            "id": "construct-international",
+            "ability": "number.construct",
+            "input": {
+                "number": "+32470123456"
+            },
+            "expected": {
+                "value": {
+                    "raw": "+32470123456",
+                    "country": "BE"
+                }
+            }
+        },
+        {
+            "id": "construct-country-string",
+            "ability": "number.construct",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": "BE"
+            },
+            "expected": {
+                "value": {
+                    "raw": "0470 12 34 56",
+                    "country": "BE"
+                }
+            }
+        },
+        {
+            "id": "construct-country-list",
+            "ability": "number.construct",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "US",
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": {
+                    "raw": "0470 12 34 56",
+                    "country": "BE"
+                }
+            }
+        },
+        {
+            "id": "construct-country-null",
+            "ability": "number.construct",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": null
+            },
+            "expected": {
+                "value": {
+                    "raw": "0470 12 34 56",
+                    "country": null
+                }
+            }
+        },
+        {
+            "id": "country-international-overrides-hint",
+            "ability": "number.country",
+            "input": {
+                "number": "+32470123456",
+                "countries": [
+                    "NL"
+                ]
+            },
+            "expected": {
+                "value": "BE"
+            }
+        },
+        {
+            "id": "country-first-possible-ca",
+            "ability": "number.country",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "CA",
+                    "US"
+                ],
+                "lenient": true
+            },
+            "expected": {
+                "value": "CA"
+            }
+        },
+        {
+            "id": "country-first-possible-us",
+            "ability": "number.country",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "US",
+                    "CA"
+                ],
+                "lenient": true
+            },
+            "expected": {
+                "value": "US"
+            }
+        },
+        {
+            "id": "country-ignores-unknown-and-duplicates",
+            "ability": "number.country",
+            "input": {
+                "number": "0470123456",
+                "countries": [
+                    "NOPE",
+                    "us",
+                    "us",
+                    "be"
+                ]
+            },
+            "expected": {
+                "value": "BE"
+            }
+        },
+        {
+            "id": "country-nongeographic",
+            "ability": "number.country",
+            "input": {
+                "number": "+80012345678"
+            },
+            "expected": {
+                "value": "001"
+            }
+        },
+        {
+            "id": "country-unknown-nanpa",
+            "ability": "number.country",
+            "input": {
+                "number": "+12005550123"
+            },
+            "expected": {
+                "value": null
+            }
+        },
+        {
+            "id": "country-shared-calling-code-canada",
+            "ability": "number.country",
+            "input": {
+                "number": "+14165551234",
+                "countries": [
+                    "US"
+                ]
+            },
+            "expected": {
+                "value": "CA"
+            }
+        },
+        {
+            "id": "country-shared-calling-code-vatican",
+            "ability": "number.country",
+            "input": {
+                "number": "+390669812345"
+            },
+            "expected": {
+                "value": "VA"
+            }
+        },
+        {
+            "id": "country-missing-hints",
+            "ability": "number.country",
+            "input": {
+                "number": "0470123456"
+            },
+            "expected": {
+                "value": null
+            }
+        },
+        {
+            "id": "country-membership-reparses",
+            "ability": "number.is-of-country",
+            "input": {
+                "number": "0612345678",
+                "countries": [
+                    "NL"
+                ],
+                "match": "fr"
+            },
+            "expected": {
+                "value": {
+                    "matches": true,
+                    "country_after": "NL"
+                }
+            }
+        },
+        {
+            "id": "country-membership-reparses-lenient",
+            "ability": "number.is-of-country",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "CA"
+                ],
+                "match": [
+                    "US"
+                ],
+                "lenient": true
+            },
+            "expected": {
+                "value": {
+                    "matches": true,
+                    "country_after": "CA"
+                }
+            }
+        },
+        {
+            "id": "country-membership-international",
+            "ability": "number.is-of-country",
+            "input": {
+                "number": "+32470123456",
+                "countries": [
+                    "NL"
+                ],
+                "match": [
+                    "NL"
+                ]
+            },
+            "expected": {
+                "value": {
+                    "matches": false,
+                    "country_after": "BE"
+                }
+            }
+        },
+        {
+            "id": "country-membership-nongeographic",
+            "ability": "number.is-of-country",
+            "input": {
+                "number": "+80012345678",
+                "match": "001"
+            },
+            "expected": {
+                "value": {
+                    "matches": true,
+                    "country_after": "001"
+                }
+            }
+        },
+        {
+            "id": "country-supported-be",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "BE"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "country-supported-be-lowercase",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "be"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "country-supported-xk",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "XK"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "country-supported-aq",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "AQ"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "country-supported-001",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "001"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "country-supported-zz",
+            "ability": "number.valid-country",
+            "input": {
+                "country": "ZZ"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "type-belgian-mobile",
+            "ability": "number.type",
+            "input": {
+                "number": "+32470123456"
+            },
+            "expected": {
+                "value": "MOBILE"
+            }
+        },
+        {
+            "id": "type-belgian-fixed",
+            "ability": "number.type",
+            "input": {
+                "number": "+3225551234"
+            },
+            "expected": {
+                "value": "FIXED_LINE"
+            }
+        },
+        {
+            "id": "type-nanpa-ambiguous",
+            "ability": "number.type",
+            "input": {
+                "number": "+16502530000"
+            },
+            "expected": {
+                "value": "FIXED_LINE_OR_MOBILE"
+            }
+        },
+        {
+            "id": "type-unknown-parseable",
+            "ability": "number.type",
+            "input": {
+                "number": "+12005550123"
+            },
+            "expected": {
+                "value": "UNKNOWN"
+            }
+        },
+        {
+            "id": "type-parse-error",
+            "ability": "number.type",
+            "input": {
+                "number": "unparseable"
+            },
+            "expected": {
+                "error": "parse"
+            }
+        },
+        {
+            "id": "type-ambiguous-matches-mobile",
+            "ability": "number.is-of-type",
+            "input": {
+                "number": "+16502530000",
+                "types": "mobile"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "type-ambiguous-matches-fixed",
+            "ability": "number.is-of-type",
+            "input": {
+                "number": "+16502530000",
+                "types": [
+                    "fixed_line"
+                ]
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "type-ambiguous-does-not-widen",
+            "ability": "number.is-of-type",
+            "input": {
+                "number": "+32470123456",
+                "types": "fixed_line_or_mobile"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "type-normalize-voip",
+            "ability": "number.normalize-type",
+            "input": {
+                "type": "vOiP"
+            },
+            "expected": {
+                "value": "VOIP"
+            }
+        },
+        {
+            "id": "type-normalize-emergency",
+            "ability": "number.normalize-type",
+            "input": {
+                "type": "emergency"
+            },
+            "expected": {
+                "value": "EMERGENCY"
+            }
+        },
+        {
+            "id": "type-normalize-short-code",
+            "ability": "number.normalize-type",
+            "input": {
+                "type": "short_code"
+            },
+            "expected": {
+                "value": "SHORT_CODE"
+            }
+        },
+        {
+            "id": "type-normalize-standard-rate",
+            "ability": "number.normalize-type",
+            "input": {
+                "type": "standard_rate"
+            },
+            "expected": {
+                "value": "STANDARD_RATE"
+            }
+        },
+        {
+            "id": "type-normalize-invalid",
+            "ability": "number.normalize-type",
+            "input": {
+                "type": "new_type"
+            },
+            "expected": {
+                "error": "invalid_argument"
+            }
+        },
+        {
+            "id": "format-case-insensitive",
+            "ability": "number.format",
+            "input": {
+                "number": "+32470123456",
+                "format": "iNtErNaTiOnAl"
+            },
+            "expected": {
+                "value": "+32 470 12 34 56"
+            }
+        },
+        {
+            "id": "format-invalid-name",
+            "ability": "number.format",
+            "input": {
+                "number": "+32470123456",
+                "format": "invalid"
+            },
+            "expected": {
+                "error": "invalid_argument"
+            }
+        },
+        {
+            "id": "format-rfc3966-name",
+            "ability": "number.normalize-format",
+            "input": {
+                "format": "rfc3966"
+            },
+            "expected": {
+                "value": "RFC3966"
+            }
+        },
+        {
+            "id": "format-unknown-name",
+            "ability": "number.normalize-format",
+            "input": {
+                "format": "invalid"
+            },
+            "expected": {
+                "error": "invalid_argument"
+            }
+        },
+        {
+            "id": "format-international-extension",
+            "ability": "number.format-international",
+            "input": {
+                "number": "+16502530000 ext 5"
+            },
+            "expected": {
+                "value": "+1 650-253-0000 ext. 5"
+            }
+        },
+        {
+            "id": "format-e164-extension",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+16502530000 ext 5"
+            },
+            "expected": {
+                "value": "+16502530000"
+            }
+        },
+        {
+            "id": "format-national-extension",
+            "ability": "number.format-national",
+            "input": {
+                "number": "+16502530000 ext 5"
+            },
+            "expected": {
+                "value": "(650) 253-0000 ext. 5"
+            }
+        },
+        {
+            "id": "format-rfc3966-extension",
+            "ability": "number.format-rfc3966",
+            "input": {
+                "number": "+16502530000 ext 5"
+            },
+            "expected": {
+                "value": "tel:+1-650-253-0000;ext=5"
+            }
+        },
+        {
+            "id": "format-italian-leading-zero",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+390212345678"
+            },
+            "expected": {
+                "value": "+390212345678"
+            }
+        },
+        {
+            "id": "format-russian-toll-free",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+78001234567"
+            },
+            "expected": {
+                "value": "+78001234567"
+            }
+        },
+        {
+            "id": "format-lithuanian-toll-free",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+37080012345"
+            },
+            "expected": {
+                "value": "+37080012345"
+            }
+        },
+        {
+            "id": "format-belarusian-toll-free",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+3758011234567"
+            },
+            "expected": {
+                "value": "+3758011234567"
+            }
+        },
+        {
+            "id": "format-arabic-digits",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+٣٢٤٧٠١٢٣٤٥٦"
+            },
+            "expected": {
+                "value": "+32470123456"
+            }
+        },
+        {
+            "id": "format-vanity-number",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "1-800-FLOWERS",
+                "countries": [
+                    "US"
+                ]
+            },
+            "expected": {
+                "value": "+18003569377"
+            }
+        },
+        {
+            "id": "format-parseable-not-strictly-valid",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "+32470123"
+            },
+            "expected": {
+                "value": "+32470123"
+            }
+        },
+        {
+            "id": "format-missing-country",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "0470 12 34 56"
+            },
+            "expected": {
+                "error": "parse"
+            }
+        },
+        {
+            "id": "format-local-wrong-country",
+            "ability": "number.format-e164",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "US"
+                ]
+            },
+            "expected": {
+                "error": "parse"
+            }
+        },
+        {
+            "id": "dial-from-belgium",
+            "ability": "number.format-from-country",
+            "input": {
+                "number": "+16502530000 ext 5",
+                "origin": "BE"
+            },
+            "expected": {
+                "value": "00 1 650-253-0000 ext. 5"
+            }
+        },
+        {
+            "id": "dial-from-lowercase-country",
+            "ability": "number.format-from-country",
+            "input": {
+                "number": "+32470123456",
+                "origin": "be"
+            },
+            "expected": {
+                "value": "0470 12 34 56"
+            }
+        },
+        {
+            "id": "dial-nanpa-shared-code",
+            "ability": "number.format-from-country",
+            "input": {
+                "number": "+14165551234",
+                "origin": "US"
+            },
+            "expected": {
+                "value": "1 (416) 555-1234"
+            }
+        },
+        {
+            "id": "dial-multiple-idd-prefixes",
+            "ability": "number.format-from-country",
+            "input": {
+                "number": "+32470123456",
+                "origin": "SG"
+            },
+            "expected": {
+                "value": "+32 470 12 34 56"
+            }
+        },
+        {
+            "id": "dial-from-invalid-country",
+            "ability": "number.format-from-country",
+            "input": {
+                "number": "+32470123456",
+                "origin": "001"
+            },
+            "expected": {
+                "error": "invalid_argument"
+            }
+        },
+        {
+            "id": "dial-mobile-plain-default",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+16502530000 ext 5",
+                "origin": "BE"
+            },
+            "expected": {
+                "value": "+16502530000"
+            }
+        },
+        {
+            "id": "dial-mobile-formatted",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+16502530000 ext 5",
+                "origin": "BE",
+                "with_formatting": true
+            },
+            "expected": {
+                "value": "+1 650-253-0000"
+            }
+        },
+        {
+            "id": "dial-mobile-carrier-required",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+551123456789",
+                "origin": "BR"
+            },
+            "expected": {
+                "value": ""
+            }
+        },
+        {
+            "id": "dial-mobile-domestic-mx",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+525512345678",
+                "origin": "MX",
+                "with_formatting": true
+            },
+            "expected": {
+                "value": "+52 55 1234 5678"
+            }
+        },
+        {
+            "id": "dial-mobile-domestic-cl",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+56221234567",
+                "origin": "CL",
+                "with_formatting": true
+            },
+            "expected": {
+                "value": "+56 2 2123 4567"
+            }
+        },
+        {
+            "id": "dial-mobile-domestic-uz",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+998901234567",
+                "origin": "UZ",
+                "with_formatting": true
+            },
+            "expected": {
+                "value": "+998 90 123 45 67"
+            }
+        },
+        {
+            "id": "dial-mobile-invalid-origin",
+            "ability": "number.format-mobile-dialing",
+            "input": {
+                "number": "+32470123456",
+                "origin": "ZZ"
+            },
+            "expected": {
+                "error": "invalid_argument"
+            }
+        },
+        {
+            "id": "valid-overrides-hint",
+            "ability": "number.valid",
+            "input": {
+                "number": "+32470123456",
+                "countries": [
+                    "GB"
+                ]
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "valid-nongeographic",
+            "ability": "number.valid",
+            "input": {
+                "number": "+80012345678"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "valid-invalid-empty",
+            "ability": "number.valid",
+            "input": {
+                "number": ""
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "valid-parseable-invalid",
+            "ability": "number.valid",
+            "input": {
+                "number": "+12005550123"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "valid-possible-no-region",
+            "ability": "number.valid",
+            "input": {
+                "number": "+12005550123",
+                "lenient": true
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "valid-possible-local-only",
+            "ability": "number.valid",
+            "input": {
+                "number": "5550123",
+                "countries": [
+                    "US"
+                ],
+                "lenient": true
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "valid-false-in-strict-mode",
+            "ability": "number.valid",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "US"
+                ]
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "lenient-on",
+            "ability": "number.lenient",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "US"
+                ]
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "lenient-off",
+            "ability": "number.lenient",
+            "input": {
+                "number": "1234567890",
+                "countries": [
+                    "US"
+                ],
+                "lenient": true,
+                "enable": false
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "equals-different-spelling",
+            "ability": "number.equals",
+            "input": {
+                "number": "+32470123456",
+                "other": "0470 12 34 56",
+                "other_countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "equals-ignores-extension",
+            "ability": "number.equals",
+            "input": {
+                "number": "+16502530000 ext 5",
+                "other": "+16502530000 ext 6"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "equals-unparseable",
+            "ability": "number.equals",
+            "input": {
+                "number": "not a number",
+                "other": "not a number"
+            },
+            "expected": {
+                "value": false
+            }
+        },
+        {
+            "id": "not-equals-unparseable",
+            "ability": "number.not-equals",
+            "input": {
+                "number": "not a number",
+                "other": "not a number"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "not-equals-different-number",
+            "ability": "number.not-equals",
+            "input": {
+                "number": "+32470123456",
+                "other": "+16502530000"
+            },
+            "expected": {
+                "value": true
+            }
+        },
+        {
+            "id": "raw-exact-whitespace",
+            "ability": "number.raw",
+            "input": {
+                "number": "  0470 12 34 56  ",
+                "countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": "  0470 12 34 56  "
+            }
+        },
+        {
+            "id": "parsed-leading-zero-extension",
+            "ability": "number.libphone-object",
+            "input": {
+                "number": "+390212345678 ext 4"
+            },
+            "expected": {
+                "value": {
+                    "calling_code": 39,
+                    "national": "0212345678",
+                    "extension": "4"
+                }
+            }
+        },
+        {
+            "id": "json-canonical-string",
+            "ability": "number.to-json",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": "\"+32470123456\""
+            }
+        },
+        {
+            "id": "json-numeric-option",
+            "ability": "number.to-json",
+            "input": {
+                "number": "+16502530000",
+                "numeric_check": true
+            },
+            "expected": {
+                "value": "16502530000"
+            }
+        },
+        {
+            "id": "json-scalar-e164",
+            "ability": "number.json-serialize",
+            "input": {
+                "number": "+16502530000 ext 5"
+            },
+            "expected": {
+                "value": "+16502530000"
+            }
+        },
+        {
+            "id": "serialize-canonical-payload",
+            "ability": "number.serialize",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": {
+                    "number": "+32470123456"
+                }
+            }
+        },
+        {
+            "id": "unserialize-canonical-payload",
+            "ability": "number.unserialize",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": "+32470123456"
+            }
+        },
+        {
+            "id": "display-canonical",
+            "ability": "number.display",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": [
+                    "BE"
+                ]
+            },
+            "expected": {
+                "value": "+32470123456"
+            }
+        },
+        {
+            "id": "display-raw-on-parse-error",
+            "ability": "number.display",
+            "input": {
+                "number": "not a number"
+            },
+            "expected": {
+                "value": "not a number"
+            }
+        },
+        {
+            "id": "helper-create",
+            "ability": "helper.phone",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": "BE"
+            },
+            "expected": {
+                "value": {
+                    "raw": "0470 12 34 56",
+                    "country": "BE"
+                }
+            }
+        },
+        {
+            "id": "helper-format",
+            "ability": "helper.phone",
+            "input": {
+                "number": "0470 12 34 56",
+                "countries": "BE",
+                "format": "e164"
+            },
+            "expected": {
+                "value": "+32470123456"
+            }
+        }
+    ]
+}
