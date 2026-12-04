@@ -100,7 +100,6 @@ async fn shared_rule_fixtures() {
                 json!({"value": errors.errors()[field][0]})
             }
             Err(ValidationError::Invalid(_)) => json!({"value": false}),
-            Err(error) => panic!("unexpected validation failure in {id}: {error}"),
         };
         if actual != expected {
             differences.push(format!("{id}: expected {expected}, got {actual}"));

@@ -1,5 +1,5 @@
 //! Request validation and model storage using a real Laravel application.
-#![cfg(feature = "database")]
+#![cfg(feature = "database-sqlite")]
 
 use laravel::Application;
 use laravel::config::{Env, database::ConnectionConfig};
@@ -70,12 +70,12 @@ async fn validates_and_stores_a_submitted_phone_number() -> laravel::Result<()> 
     })
     .await?;
 
-    app.post("/contacts")
+    app.post("/api/contacts")
         .json(json!({"phone": "not a phone", "phone_country": "BE"}))
         .await
         .assert_status(422)
         .assert_json_path("errors.phone.0", "Ongeldig telefoonnummer voor phone.");
-    app.post("/contacts")
+    app.post("/api/contacts")
         .json(json!({"phone": "0470 12 34 56", "phone_country": "BE"}))
         .await
         .assert_ok()

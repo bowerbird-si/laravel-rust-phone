@@ -205,7 +205,11 @@ fn present(value: Option<&str>) -> Option<&str> {
     value.filter(|text| !matches!(*text, "" | "0"))
 }
 
-#[cfg(feature = "database")]
+#[cfg(any(
+    feature = "database-mysql",
+    feature = "database-postgres",
+    feature = "database-sqlite"
+))]
 mod database {
     use std::borrow::Cow;
 
