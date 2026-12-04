@@ -1,10 +1,10 @@
 # Getting started
 
-Install from Git while the package is unreleased.
+Add the crate to your Laravel for Rust project.
 
 ```toml
 [dependencies]
-laravel-rust-phone = { git = "https://github.com/bowerbird-si/laravel-rust-phone" }
+laravel-rust-phone = "0.1"
 ```
 
 To use model columns, add `features = ["database-sqlite"]` to the dependency.

@@ -1,8 +1,7 @@
 # Migrating from PHP
 
-Install the [Git dependency](getting-started.md) while the package is
-unreleased. The crate names types and methods in Rust style and uses typed
-errors for calls that can fail.
+Install the [Rust crate](getting-started.md). The crate names types and methods
+in Rust style and uses typed errors for calls that can fail.
 
 ## Phone numbers
 
