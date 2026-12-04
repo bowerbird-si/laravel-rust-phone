@@ -1,9 +1,10 @@
 # laravel-rust-phone
 
-Parse, validate, format, and store phone numbers in Laravel for Rust.
+Parse, validate, format, and store phone numbers in Laravel for Rust. The package
+follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone)
+6.1.0. It is unreleased and available from the Git repository.
 
-| If you want to… | Read |
-| --- | --- |
-| Install the package and use it for the first time | [Getting started](getting-started.md) |
-| Find the Rust equivalent of a PHP call | [Migrating from PHP](migrating-from-php.md) |
+- [Getting started](getting-started.md)
+- [Migrating from PHP](migrating-from-php.md)
+
 Community package, not affiliated with Laravel.
