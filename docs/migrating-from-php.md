@@ -5,6 +5,41 @@ Map Laravel Phone's helpers, validation rules and Eloquent casts to their Larave
 Install the [Rust crate](getting-started.md). The crate names types and methods
 in Rust style and uses typed errors for calls that can fail.
 
+## Before and after
+
+PHP (`Propaganistas/Laravel-Phone`):
+
+```php
+$phone = phone('0470 12 34 56', ['BE']);
+if ($phone->isValid()) {
+    $e164 = $phone->formatE164(); // "+32470123456"
+}
+
+$request->validate([
+    'phone' => ['required', Rule::phone()->country(['BE'])->mobile()],
+]);
+```
+
+Rust (`laravel-rust-phone`):
+
+```rust
+use laravel::validation::Validate;
+use laravel_rust_phone::{PhoneRule, phone};
+use serde::Deserialize;
+
+let number = phone("0470 12 34 56").with_countries(["BE"]);
+if number.is_valid() {
+    let e164 = number.format_e164()?; // "+32470123456"
+}
+
+#[derive(Deserialize, Validate)]
+#[validate(anyone)]
+struct StoreContact {
+    #[validate(required, PhoneRule::new().countries(["BE"]).mobile())]
+    phone: String,
+}
+```
+
 ## Phone numbers
 
 | PHP | Rust |
@@ -70,3 +105,11 @@ trimming the ASCII whitespace recognized by PHP.
 
 Submit phone numbers as strings to keep leading zeros. The Rust rule accepts
 integer-valued numbers but rejects fractions that PHP might round during conversion.
+
+## Next steps
+
+- [Getting started](getting-started.md) — install the crate, parse numbers, and store model columns.
+- [Parsing and formatting](parsing-and-formatting.md) — formats, number types, dialing plans, and Serde rules.
+- [Validation and models](validation-and-models.md) — `PhoneRule`, country fields, and database casts.
+- [Cookbook](cookbook.md) — tested request, formatting, and model recipes.
+- [Troubleshooting](troubleshooting.md) — error variants and SQL/JSON edge cases.
