@@ -1,8 +1,8 @@
 # laravel-rust-phone
 
-Parse, validate, format and store phone numbers in Rust and Laravel for Rust, following [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) 6.1.0 across 179 PHP-generated fixtures.
+Parse, validate, format, and store phone numbers in Rust and Laravel for Rust with E.164 normalization.
 
-Use `laravel-rust-phone` in Laravel for Rust apps for typed request validation and nullable SQL/JSON model columns, or depend directly on `laravel-rust-phone-core` when you need framework-free parsing and formatting.
+Port of [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) 6.1.0 across 179 PHP-generated fixtures. Use `laravel-rust-phone` in Laravel for Rust apps for typed request validation and nullable SQL/JSON model columns, or depend directly on `laravel-rust-phone-core` when you need framework-free parsing and formatting.
 
 ## Start
 

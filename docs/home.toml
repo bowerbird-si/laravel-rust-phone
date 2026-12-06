@@ -32,3 +32,21 @@ fn main() -> Result<(), Error> {
     Ok(())
 }
 '''
+
+[[example]]
+title = "Validate a Laravel for Rust form"
+text = "Attach `PhoneRule` to a request struct and restrict accepted countries and number types."
+lang = "rust"
+code = '''
+use laravel::validation::Validate;
+use laravel_rust_phone::PhoneRule;
+use serde::Deserialize;
+
+#[derive(Deserialize, Validate)]
+#[validate(anyone)]
+struct StoreContact {
+    #[validate(required, PhoneRule::new().countries(["BE", "NL"]).mobile())]
+    phone: String,
+    phone_country: Option<String>,
+}
+'''
