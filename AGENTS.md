@@ -2,7 +2,7 @@
 
 Parse, validate, format, and store phone numbers in Laravel for Rust.
 
-This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/f0f321d6addb73341cb021969ab9d24c88435f44/STANDARDS.md)
+This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/7f36222967538223988e71de6553097976d93889/STANDARDS.md)
 at the kit commit pinned in `kit.toml`. The skills in `.agents/skills/` teach the workflows; read the
 matching one before you start:
 

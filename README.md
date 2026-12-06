@@ -91,6 +91,14 @@ that use them.
 17 tests · 179 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-go-phone`](https://github.com/bowerbird-si/laravel-go-phone) ([docs](https://oss.bowerbird.si/go-phone/)): the Go version of this package.
+- [`laravel-rust-countries`](https://github.com/bowerbird-si/laravel-rust-countries): ISO country codes, calling codes and flags for phone selectors.
+- [`laravel-rust-disposable-domains`](https://github.com/bowerbird-si/laravel-rust-disposable-domains): block disposable email domains alongside phone checks on signup.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
