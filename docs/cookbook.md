@@ -89,7 +89,10 @@ let hints = CastCountries::new("phone")
         "phone_country" => loaded.phone_country.clone(),
         _ => None,
     });
-let resolved = loaded.raw_phone.number(hints)?.expect("present raw number");
+let resolved = loaded
+    .raw_phone
+    .number(hints)?
+    .ok_or_else(|| laravel::Error::msg("missing raw phone number"))?;
 assert_eq!(resolved.format_e164()?, "+32470123456");
 assert_eq!(loaded.phone.text(), Some("+32470123456"));
 ```
