@@ -88,7 +88,7 @@ that use them.
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-12 tests · 179 PHP fixtures (counted by `kit readme`)
+17 tests · 179 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

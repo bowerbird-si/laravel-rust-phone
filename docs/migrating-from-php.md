@@ -1,5 +1,7 @@
 # Migrating from PHP
 
+Map Laravel Phone's helpers, validation rules and Eloquent casts to their Laravel for Rust equivalents.
+
 Install the [Rust crate](getting-started.md). The crate names types and methods
 in Rust style and uses typed errors for calls that can fail.
 
@@ -56,10 +58,11 @@ Map `E164PhoneNumberCast` to `E164PhoneNumber` and `RawPhoneNumberCast` to
 write or parse a raw value. This makes the country available before binding
 and removes the dependency on assigning one attribute before another.
 
-If you migrate a raw column, SQL NULL and historical empty strings both read
-as missing. Rust writes a missing value as SQL NULL. Update queries that use
-only `column = ''` if they also need to match new rows whose value is missing.
-Raw values serialize as stored text even if the country has not been resolved.
+If you migrate a raw column, SQL NULL, historical empty strings and `"0"` all read
+as missing when calling `number()`. Rust writes a missing value as SQL NULL. Update
+queries that use only `column = ''` if they also need to match new rows whose value
+is missing. Raw values preserve explicit non-empty strings (other than `"0"`) in JSON
+without resolving their country, while `None`, `""` and `"0"` serialize as JSON `null`.
 
 The Rust parser normalizes Unicode decimal digits such as Devanagari, which
 the pinned PHP parser rejects. Both parsers limit input to 250 characters after
