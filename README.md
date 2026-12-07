@@ -1,7 +1,7 @@
 # laravel-rust-phone
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-phone/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-phone/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-phone?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-phone) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-phone?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-phone) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20179%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-phone/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-phone/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-phone?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-phone) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-phone?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-phone) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20179%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](crates/laravel-rust-phone/src/lib.rs)
 <!-- /kit:badges -->
 
 Rust port of [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) 6.1
@@ -81,10 +81,10 @@ that use them.
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `laravel-rust-phone` | `laravel-rust` 0.2 | 1.99 |
-| `laravel-rust-phone-core` | none | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `laravel-rust-phone` | `laravel-rust` 0.2 | 0.2.0 | 0.2.0 | 1.99 |
+| `laravel-rust-phone-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
