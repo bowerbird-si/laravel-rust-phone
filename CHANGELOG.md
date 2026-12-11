@@ -5,6 +5,41 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+Requires `laravel-rust` 0.3 (was 0.2).
+
+### Changed
+
+- **Breaking:** requires `laravel-rust` 0.3 (was 0.2).
+- Use Laravel for Rust's unified `Row` API for phone model casts.
+
+### Security
+
+- Updated the locked `serde_json` dependency for RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+
+### Migration from 0.1
+
+Before
+
+```toml
+[dependencies]
+laravel-rust = { version = "0.2", default-features = false }
+laravel-rust-phone = "0.1"
+```
+
+After
+
+```toml
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-phone = "0.2"
+```
+
+Keep your existing database driver feature. Phone fields and stored values do not
+need to change. If you implement your own database casts, update their `Decode`
+implementations to accept `&laravel::db::Row` instead of `&laravel::db::AnyRow`.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

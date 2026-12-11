@@ -113,6 +113,15 @@ async fn validates_and_stores_a_submitted_phone_number() -> laravel::Result<()> 
             .ok_or_else(|| laravel::Error::msg("missing projected row"))?;
         let raw: RawPhoneNumber = partial.try_get("raw_phone")?;
         assert!(raw.number(std::iter::empty::<&str>()).is_err());
+
+        let empty = Contact::create()
+            .phone(E164PhoneNumber::default())
+            .raw_phone(RawPhoneNumber::new(None))
+            .phone_country(None::<String>)
+            .await?;
+        let empty = Contact::find_or_fail(empty.id).await?;
+        assert_eq!(empty.phone.text(), None);
+        assert_eq!(empty.raw_phone.text(), None);
         Ok(())
     })
     .await

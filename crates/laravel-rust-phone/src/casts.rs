@@ -231,14 +231,14 @@ fn present(value: Option<&str>) -> Option<&str> {
 mod database {
     use std::borrow::Cow;
 
-    use laravel::db::{AnyRow, Decode, Value};
+    use laravel::db::{Decode, Row, Value};
 
     use super::{E164PhoneNumber, RawPhoneNumber};
 
     impl Decode for E164PhoneNumber {
         const NULLABLE: bool = true;
 
-        fn decode(row: &AnyRow, index: usize) -> laravel::Result<Self> {
+        fn decode(row: &Row, index: usize) -> laravel::Result<Self> {
             let text = Option::<String>::decode(row, index)?;
             Ok(Self::from_stored(text.as_deref())?)
         }
@@ -259,7 +259,7 @@ mod database {
     impl Decode for RawPhoneNumber {
         const NULLABLE: bool = true;
 
-        fn decode(row: &AnyRow, index: usize) -> laravel::Result<Self> {
+        fn decode(row: &Row, index: usize) -> laravel::Result<Self> {
             Option::<String>::decode(row, index).map(Self::new)
         }
     }

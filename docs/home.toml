@@ -1,6 +1,6 @@
 tagline = "Keep the number your customer typed. Store a consistent number for lookup."
 lead = "Accept local numbers with a country hint and international numbers with a calling code. Use E.164 for consistent lookup and keep the original spelling when you need to show what the customer entered."
-install = "cargo add laravel-rust-phone"
+install = "cargo add laravel-rust-phone@0.2"
 
 [[feature]]
 title = "Validate request fields"

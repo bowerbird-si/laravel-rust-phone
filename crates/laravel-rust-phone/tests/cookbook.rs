@@ -96,7 +96,7 @@ struct DirectoryEntry {
 }
 
 #[test]
-fn recipe_standalone_equality_and_json_serde() {
+fn recipe_standalone_equality_and_json_serde() -> serde_json::Result<()> {
     let primary = phone("0470 12 34 56").with_countries(["BE"]);
     let with_ext = phone("+32 470 12 34 56 ext. 42");
     assert!(primary.equals(&with_ext));
@@ -104,12 +104,12 @@ fn recipe_standalone_equality_and_json_serde() {
     let json = serde_json::to_string(&DirectoryEntry {
         name: "Support".into(),
         phone: primary,
-    })
-    .unwrap();
+    })?;
     assert_eq!(json, r#"{"name":"Support","phone":"+32470123456"}"#);
 
-    let decoded: DirectoryEntry = serde_json::from_str(&json).unwrap();
+    let decoded: DirectoryEntry = serde_json::from_str(&json)?;
     assert!(decoded.phone.is_valid());
+    Ok(())
 }
 
 trait PhoneExt {
@@ -195,7 +195,10 @@ mod sqlite_model_recipe {
                     "phone_country" => loaded.phone_country.clone(),
                     _ => None,
                 });
-            let resolved = loaded.raw_phone.number(hints)?.expect("present raw number");
+            let resolved = loaded
+                .raw_phone
+                .number(hints)?
+                .ok_or_else(|| laravel::Error::msg("missing raw phone number"))?;
             assert_eq!(resolved.format_e164()?, "+32470123456");
             assert_eq!(loaded.phone.text(), Some("+32470123456"));
             Ok(())
