@@ -230,10 +230,12 @@ fn input_at<'a>(input: &'a InputObject, path: &str) -> Option<&'a InputValue> {
     }
     let mut keys = path.split('.');
     let head = input.get(keys.next()?)?;
-    keys.try_fold(head, |value, segment| match value {
-        InputValue::Array(items) => items.get(segment.parse::<usize>().ok()?),
-        InputValue::Object(entries) => entries.get(segment),
-        _ => None,
+    keys.try_fold(head, |value, segment| {
+        if let Some(items) = value.as_array() {
+            items.get(segment.parse::<usize>().ok()?)
+        } else {
+            value.get(segment)
+        }
     })
 }
 
@@ -246,10 +248,12 @@ fn expand_wildcards<'a>(path: &'a str, field: &Field<'_>) -> Cow<'a, str> {
     let mut value = concrete.first().and_then(|key| field.input.get(*key));
     let mut indices = concrete.iter().copied().skip(1).filter(|segment| {
         let collection = value.is_some_and(InputValue::is_array);
-        value = value.and_then(|value| match value {
-            InputValue::Array(items) => items.get(segment.parse::<usize>().ok()?),
-            InputValue::Object(entries) => entries.get(*segment),
-            _ => None,
+        value = value.and_then(|value| {
+            if let Some(items) = value.as_array() {
+                items.get(segment.parse::<usize>().ok()?)
+            } else {
+                value.get(segment)
+            }
         });
         collection
     });
@@ -276,11 +280,14 @@ fn expand_wildcards<'a>(path: &'a str, field: &Field<'_>) -> Cow<'a, str> {
 }
 
 fn scalar_text(value: &InputValue) -> Option<Cow<'_, str>> {
-    match value {
-        InputValue::String(text) => Some(Cow::Borrowed(text)),
-        InputValue::Number(number) => integral_text(&number.to_string()).map(Cow::Owned),
-        InputValue::Bool(value) => Some(Cow::Borrowed(if *value { "1" } else { "" })),
-        _ => None,
+    if let Some(text) = value.as_str() {
+        Some(Cow::Borrowed(text))
+    } else if let Some(number) = value.as_number() {
+        integral_text(&number.to_string()).map(Cow::Owned)
+    } else if let Some(value) = value.as_bool() {
+        Some(Cow::Borrowed(if value { "1" } else { "" }))
+    } else {
+        None
     }
 }
 
@@ -323,7 +330,8 @@ fn integral_text(raw: &str) -> Option<String> {
 
 fn country_value(value: Option<&InputValue>) -> Result<Option<Cow<'_, str>>, ()> {
     match value {
-        None | Some(InputValue::Null) => Ok(None),
+        None => Ok(None),
+        Some(value) if value.is_null() => Ok(None),
         Some(value) => scalar_text(value).map(Some).ok_or(()),
     }
 }
