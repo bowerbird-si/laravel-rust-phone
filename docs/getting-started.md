@@ -8,17 +8,17 @@ Add `laravel-rust-phone` to a Laravel for Rust application:
 
 ```toml
 [dependencies]
-laravel-rust-phone = "0.3"
+laravel-rust-phone = "0.4"
 ```
 
 If you store `E164PhoneNumber` or `RawPhoneNumber` columns on Laravel models, enable the database driver feature matching your app (`database-sqlite`, `database-postgres` or `database-mysql`):
 
 ```toml
 [dependencies]
-laravel-rust-phone = { version = "0.3", features = ["database-sqlite"] }
+laravel-rust-phone = { version = "0.4", features = ["database-sqlite"] }
 ```
 
-`laravel-rust-phone` re-exports the entire `laravel-rust-phone-core` API. If you do not use Laravel for Rust, depend on `laravel-rust-phone-core = "0.3"` directly for zero framework dependencies.
+`laravel-rust-phone` re-exports the entire `laravel-rust-phone-core` API. If you do not use Laravel for Rust, depend on `laravel-rust-phone-core = "0.4"` directly for zero framework dependencies.
 
 ## Parse and format your first number
 
