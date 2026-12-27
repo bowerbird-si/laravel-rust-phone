@@ -5,6 +5,34 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
+Requires `laravel-rust` 0.7 (was 0.5).
+
+### Changed
+
+- **Breaking:** requires `laravel-rust` 0.7 (was 0.5).
+
+### Migration from 0.4
+Update your dependencies in `Cargo.toml`.
+Before:
+
+```toml
+[dependencies]
+laravel-rust = "0.5"
+laravel-rust-phone = "0.4"
+```
+
+After:
+
+```toml
+[dependencies]
+laravel-rust = "0.7"
+laravel-rust-phone = "0.5"
+```
+
+If you use only `laravel-rust-phone-core`, update it to `"0.5"`. The core crate remains independent of Laravel.
+
 ## [0.4.0] - 2026-12-23
 
 Requires `laravel-rust` 0.5 (was 0.4).
